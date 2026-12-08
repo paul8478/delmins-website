@@ -1964,7 +1964,7 @@ section {
 
 .faq-grid {
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
+  grid-template-columns: 0.92fr 1.08fr;
   gap: clamp(36px, 6vw, 64px);
   align-items: start;
   position: relative;
@@ -2013,6 +2013,7 @@ section {
   line-height: 1.18;
   letter-spacing: -0.01em;
   text-align: center;
+  white-space: nowrap;
   margin: 0 0 16px;
 }
 
@@ -2446,6 +2447,10 @@ section {
 }
 
 @media (max-width: 480px) {
+  .faq-title {
+    white-space: normal;
+  }
+
   .faq-trigger {
     padding: 14px 14px;
     gap: 12px;
@@ -6267,7 +6272,7 @@ section {
 
 .contact-card-combined {
   width: 100%;
-  max-width: 760px;
+  max-width: 900px;
 }
 
 /* Brass corner accents */

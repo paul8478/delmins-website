@@ -57,15 +57,8 @@ export default function Faq() {
           {/* Left Column: Retro Editorial Header & Concierge Card */}
           <div className="faq-left-col">
             <div className="faq-sticky-header">
-              <motion.div className="faq-eyebrow-pill" {...reveal}>
-                <span className="faq-pill-star">★</span>
-                <span>QUESTIONS & ANSWERS</span>
-                <span className="faq-pill-star">★</span>
-              </motion.div>
-
               <motion.h2 className="faq-title" {...reveal}>
-                Questions, <br />
-                <span className="faq-title-accent">answered.</span>
+                Questions, <span className="faq-title-accent">answered.</span>
               </motion.h2>
 
               <motion.div className="faq-divider" aria-hidden="true" {...reveal}>
