@@ -4819,11 +4819,18 @@ section {
   overflow: hidden;
 }
 
+.craft-train-link {
+  display: block;
+  cursor: pointer;
+}
+
 .craft-train-img {
   display: block;
   width: 100%;
   max-width: 100%;
   height: auto;
+  will-change: transform;
+  animation: train-ltr 20s linear infinite;
 }
 
 .craft-grid {
@@ -6343,8 +6350,6 @@ section {
 .hero2-train-wrap {
   width: 100%;
   margin-top: clamp(24px, 3.5vw, 44px);
-  display: flex;
-  justify-content: center;
   overflow: hidden;
 }
 
@@ -6353,6 +6358,23 @@ section {
   width: 100%;
   max-width: 100%;
   height: auto;
+}
+
+@keyframes train-ltr {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .craft-train-img,
+  .hero2-train-img {
+    animation: none;
+    transform: none;
+  }
 }
 
 @media (max-width: 900px) {

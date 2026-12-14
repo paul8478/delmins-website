@@ -95,14 +95,23 @@ function CraftCard({ s, i }) {
 export default function Craft() {
   return (
     <>
-      <div className="craft-train-wrap" aria-hidden="true">
-        <img
-          src="/goods.png"
-          alt=""
-          className="craft-train-img"
-          loading="lazy"
-          draggable={false}
-        />
+      <div className="craft-train-wrap">
+        <a
+          href="https://blinkit.com/s/?q=delmins"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="craft-train-link"
+          aria-label="Order Delmins Pani Puri on Blinkit"
+          title="Order Delmins on Blinkit"
+        >
+          <img
+            src="/goods.png"
+            alt="Delmins Pani Puri goods train — click to order on Blinkit"
+            className="craft-train-img"
+            loading="lazy"
+            draggable={false}
+          />
+        </a>
       </div>
       <section className="craft-section" id="craft">
       <div className="container craft-grid">
