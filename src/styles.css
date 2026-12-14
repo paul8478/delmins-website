@@ -6205,42 +6205,41 @@ section {
   flex-wrap: wrap;
 }
 
-.hero2-btn-primary {
-  background: linear-gradient(180deg, #f0be6e 0%, #d49539 100%);
-  color: #38120d;
-  font-family: Cabin, Noto Serif Devanagari, system-ui, sans-serif;
-  font-size: 14.5px;
-  font-weight: 700;
-  padding: 13px 28px;
-  border-radius: 999px;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 8px 24px -4px rgba(224, 164, 66, 0.35);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.hero2-btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px -4px rgba(224, 164, 66, 0.5);
-}
-
+.hero2-btn-primary,
 .hero2-btn-secondary {
-  background: linear-gradient(180deg, #f0be6e 0%, #d49539 100%);
-  color: #38120d;
-  font-family: Cabin, Noto Serif Devanagari, system-ui, sans-serif;
-  font-size: 14.5px;
-  font-weight: 700;
-  padding: 13px 28px;
-  border-radius: 999px;
-  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #ffd15c;
+  color: #2b0d08;
+  font-family: 'Cabin', 'Noto Serif Devanagari', system-ui, sans-serif;
+  font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 13px 26px;
+  border-radius: 10px;
+  border: 2px solid #2b0d08;
   cursor: pointer;
-  box-shadow: 0 8px 24px -4px rgba(224, 164, 66, 0.35);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 5px 5px 0 #2b0d08;
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
+.hero2-btn-arrow {
+  transition: transform 0.18s ease;
+}
+
+.hero2-btn-primary:hover,
 .hero2-btn-secondary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px -4px rgba(224, 164, 66, 0.5);
+  background: #ffe082;
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 #2b0d08;
+}
+
+.hero2-btn-primary:hover .hero2-btn-arrow,
+.hero2-btn-secondary:hover .hero2-btn-arrow {
+  transform: translateX(3px);
 }
 
 .hero2-stats {
@@ -6340,9 +6339,10 @@ section {
   .hero2-btn-secondary {
     flex: 1 1 0;
     min-width: 0;
-    padding: 12px 10px;
-    font-size: 13.5px;
+    padding: 11px 10px;
+    font-size: 12.5px;
     white-space: nowrap;
+    box-shadow: 3px 3px 0 #2b0d08;
   }
 
   .hero2-stats {

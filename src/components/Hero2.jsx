@@ -66,10 +66,12 @@ export default function Hero2() {
             transition={{ duration: 0.8, ease, delay: 0.22 }}
           >
             <button onClick={scrollToStory} className="hero2-btn-primary">
-              Hear the Legend
+              <span>Hear the Legend</span>
+              <span className="hero2-btn-arrow" aria-hidden="true">→</span>
             </button>
             <button onClick={scrollToCraft} className="hero2-btn-secondary">
-              The Craft
+              <span>The Craft</span>
+              <span className="hero2-btn-arrow" aria-hidden="true">→</span>
             </button>
           </motion.div>
 

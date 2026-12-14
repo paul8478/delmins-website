@@ -1,6 +1,5 @@
 import Hero2 from '../components/Hero2.jsx'
 import Marquee from '../components/Marquee.jsx'
-import Marquee2 from '../components/Marquee2.jsx'
 
 import HeritageStory from '../components/HeritageStory.jsx'
 import HeritageStory2 from '../components/HeritageStory2.jsx'
@@ -30,7 +29,6 @@ export default function HomePage({ onOpenStory }) {
       <HandCheers />
       <KanpurRoots />
       <FlavorFeast />
-      <Marquee2 />
 
       <Certificates />
       {/* <ReviewsCarousel /> */}
