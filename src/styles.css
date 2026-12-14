@@ -4813,6 +4813,19 @@ section {
   overflow: hidden;
 }
 
+.craft-train-wrap {
+  width: 100%;
+  background: #F6F0E6;
+  overflow: hidden;
+}
+
+.craft-train-img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
 .craft-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -6143,7 +6156,7 @@ section {
   background-color: #062519;
   background-image: radial-gradient(rgba(240, 190, 110, 0.22) 1.5px, transparent 1.5px);
   background-size: 22px 22px;
-  padding: clamp(75px, 9vw, 120px) 0;
+  padding: clamp(75px, 9vw, 120px) 0 0;
   position: relative;
   overflow: hidden;
   color: #fff8ed;
@@ -6325,6 +6338,21 @@ section {
   height: auto;
   display: block;
   object-fit: contain;
+}
+
+.hero2-train-wrap {
+  width: 100%;
+  margin-top: clamp(24px, 3.5vw, 44px);
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero2-train-img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
 }
 
 @media (max-width: 900px) {

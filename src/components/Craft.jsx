@@ -94,7 +94,17 @@ function CraftCard({ s, i }) {
 
 export default function Craft() {
   return (
-    <section className="craft-section" id="craft">
+    <>
+      <div className="craft-train-wrap" aria-hidden="true">
+        <img
+          src="/goods.png"
+          alt=""
+          className="craft-train-img"
+          loading="lazy"
+          draggable={false}
+        />
+      </div>
+      <section className="craft-section" id="craft">
       <div className="container craft-grid">
         {/* Left column: kit image + cards 03 & 04 */}
         <div className="craft-col craft-col-left">
@@ -160,5 +170,6 @@ export default function Craft() {
         </div>
       </div>
     </section>
+    </>
   )
 }

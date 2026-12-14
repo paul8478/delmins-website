@@ -94,6 +94,16 @@ export default function Hero2() {
           </div>
         </motion.div>
       </div>
+
+      <div className="hero2-train-wrap" aria-hidden="true">
+        <img
+          src="/vande-delmins-v2.webp"
+          alt=""
+          className="hero2-train-img"
+          loading="eager"
+          draggable={false}
+        />
+      </div>
     </section>
   )
 }
