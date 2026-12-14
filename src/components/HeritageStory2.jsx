@@ -1,7 +1,18 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ease, reveal } from './ease.js'
 
+const productImages = [
+  { src: '/product5.png', alt: 'Delmins Pani Puri kit' },
+  { src: '/panipurikit.png', alt: 'Delmins Pani Puri kit packaging' },
+  { src: '/panipuribox.png', alt: 'Delmins Pani Puri box' },
+  { src: '/product1.png', alt: 'Delmins classic pani puri' },
+  { src: '/Product4.png', alt: 'Delmins pani puri product' },
+]
+
 export default function HeritageStory({ onOpenStory }) {
+  const [selectedProduct, setSelectedProduct] = useState(productImages[0])
+
   return (
     <section className="heritage-section" id="story">
       <div className="container">
@@ -60,13 +71,29 @@ export default function HeritageStory({ onOpenStory }) {
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.9, ease }}
           >
-            <div className="heritage-frame">
-              <img
-                src="/product5.png"
-                alt="Delmins Heritage - Traditional Puri making, Ghar Jaisa Swad"
-                className="heritage-image"
-                loading="lazy"
-              />
+            <div className="heritage-gallery">
+              <div className="heritage-frame">
+                <img
+                  src={selectedProduct.src}
+                  alt={selectedProduct.alt}
+                  className="heritage-image"
+                  loading="lazy"
+                />
+              </div>
+              <div className="heritage-thumbnails" role="group" aria-label="Choose a product image">
+                {productImages.map((product) => (
+                  <button
+                    className={`heritage-thumbnail${selectedProduct.src === product.src ? ' is-active' : ''}`}
+                    key={product.src}
+                    type="button"
+                    aria-label={`Show ${product.alt}`}
+                    aria-pressed={selectedProduct.src === product.src}
+                    onClick={() => setSelectedProduct(product)}
+                  >
+                    <img src={product.src} alt="" loading="lazy" />
+                  </button>
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>
