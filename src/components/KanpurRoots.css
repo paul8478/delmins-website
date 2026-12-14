@@ -5,15 +5,32 @@
   background-image: radial-gradient(rgba(240, 190, 110, 0.18) 1.5px, transparent 1.5px);
   background-size: 22px 22px;
   color: #fff8ed;
-  padding: clamp(70px, 9vw, 120px) 0;
+  padding: clamp(64px, 7vw, 96px) 0 clamp(175px, 19vw, 255px);
   overflow: hidden;
 }
 
+.kanpur-heritage-border {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  z-index: 1;
+}
+
 .kanpur-grid {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: clamp(32px, 5.5vw, 72px);
+  gap: clamp(28px, 4.5vw, 56px);
   align-items: center;
+  padding-inline: clamp(20px, 11vw, 175px);
 }
 
 /* Illustration */
@@ -165,9 +182,21 @@
 
 /* Tablet & mobile */
 @media (max-width: 900px) {
+  .kanpur-section {
+    padding: 64px 0 110px;
+  }
+
+  .kanpur-heritage-border {
+    height: auto;
+    top: auto;
+    object-fit: contain;
+    opacity: 0.85;
+  }
+
   .kanpur-grid {
     grid-template-columns: 1fr;
     gap: 48px;
+    padding-inline: 0;
   }
 
   .kanpur-frame {

@@ -13,7 +13,7 @@ export default function ReoShowcase() {
       <div className="reo-showcase__banner">
         <img
           className="reo-showcase__image"
-          src="/reo.webp"
+          src="/reo-v3.webp"
           alt="Delmins pani puri kit held in a colorful illustrated scene"
           loading="lazy"
           decoding="async"

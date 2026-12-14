@@ -12,7 +12,6 @@ import ReviewsCarousel from '../components/ReviewsCarousel.jsx'
 import Faq from '../components/Faq.jsx'
 import OneMorePlate from '../components/OneMorePlate.jsx'
 import KanpurRoots from '../components/KanpurRoots.jsx'
-import FlavorFeast from '../components/FlavorFeast.jsx'
 import ReoShowcase from '../components/ReoShowcase.jsx'
 
 export default function HomePage({ onOpenStory }) {
@@ -28,7 +27,6 @@ export default function HomePage({ onOpenStory }) {
       <ReoShowcase />
       <HandCheers />
       <KanpurRoots />
-      <FlavorFeast />
 
       <Certificates />
       {/* <ReviewsCarousel /> */}
