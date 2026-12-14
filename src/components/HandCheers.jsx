@@ -59,6 +59,15 @@ export default function HandCheers() {
             loading="lazy"
             draggable={false}
           />
+          <div className="hand-cheers-logo-badge">
+            <img
+              src="/logo-dark.png"
+              alt="Delmins"
+              className="hand-cheers-center-logo"
+              loading="lazy"
+              draggable={false}
+            />
+          </div>
         </div>
 
         {/* Central subtle collision radiance */}

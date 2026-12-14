@@ -119,6 +119,32 @@
   z-index: 2;
 }
 
+.hand-cheers-logo-badge {
+  position: absolute;
+  left: 50%;
+  top: 67%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 1.4vw, 18px) clamp(26px, 3.2vw, 46px);
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(184, 134, 40, 0.38);
+  box-shadow:
+    0 12px 30px -6px rgba(74, 21, 14, 0.14),
+    0 2px 8px rgba(184, 134, 40, 0.12);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hand-cheers-center-logo {
+  display: block;
+  width: clamp(135px, 16.5vw, 240px);
+  height: auto;
+}
+
 .hand-cheers-full-img {
   width: 100%;
   max-width: 100%;
