@@ -156,11 +156,35 @@ section {
 
 .reo-showcase {
   position: relative;
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
   min-height: 0;
   padding: 0;
   margin-bottom: clamp(48px, 6vw, 88px);
-  place-items: center;
+  overflow: hidden;
+}
+
+.reo-showcase__building-wrap {
+  width: 100%;
+  background: #F6F0E6;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 0;
+}
+
+.reo-showcase__building {
+  display: block;
+  width: 100%;
+  height: clamp(110px, 11.5vw, 175px);
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.reo-showcase__banner {
+  position: relative;
+  width: 100%;
   overflow: hidden;
 }
 
