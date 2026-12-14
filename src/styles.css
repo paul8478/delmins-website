@@ -82,6 +82,22 @@ section {
   position: relative;
 }
 
+/* ---------- Bold Flavor Pani Puri feature ---------- */
+.flavor-feast {
+  padding: 0;
+  background: transparent;
+}
+
+.flavor-feast__image-window {
+  width: 100%;
+}
+
+.flavor-feast__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* ---------- type ---------- */
 .eyebrow {
   font-size: 13px;
@@ -4930,12 +4946,29 @@ section {
     display: contents;
   }
 
-  .craft-order-header { order: 1; }
-  .craft-order-img1 { order: 2; }
-  .craft-order-cards1 { order: 3; }
-  .craft-order-img2 { order: 4; }
-  .craft-order-cards2 { order: 5; }
-  .craft-order-kit { order: 6; }
+  .craft-order-header {
+    order: 1;
+  }
+
+  .craft-order-img1 {
+    order: 2;
+  }
+
+  .craft-order-cards1 {
+    order: 3;
+  }
+
+  .craft-order-img2 {
+    order: 4;
+  }
+
+  .craft-order-cards2 {
+    order: 5;
+  }
+
+  .craft-order-kit {
+    order: 6;
+  }
 
   .craft-col .craft-image-frame {
     max-width: 480px;

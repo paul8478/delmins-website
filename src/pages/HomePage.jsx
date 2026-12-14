@@ -13,6 +13,7 @@ import ReviewsCarousel from '../components/ReviewsCarousel.jsx'
 import Faq from '../components/Faq.jsx'
 import OneMorePlate from '../components/OneMorePlate.jsx'
 import KanpurRoots from '../components/KanpurRoots.jsx'
+import FlavorFeast from '../components/FlavorFeast.jsx'
 
 export default function HomePage({ onOpenStory }) {
   return (
@@ -26,6 +27,7 @@ export default function HomePage({ onOpenStory }) {
       {/* <Global /> */}
       <HandCheers />
       <KanpurRoots />
+      <FlavorFeast />
       <Marquee2 />
 
       <Certificates />
