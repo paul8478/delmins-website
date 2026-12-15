@@ -13,14 +13,6 @@ const STATS = [
 export default function KanpurRoots() {
   return (
     <section className="kanpur-section" id="kanpur" aria-labelledby="kanpur-title">
-      <img
-        src="/Kanpurheritage-v2-alpha.webp"
-        alt=""
-        className="kanpur-heritage-border"
-        aria-hidden="true"
-        loading="lazy"
-        draggable={false}
-      />
       <div className="container kanpur-grid">
         {/* Illustration */}
         <motion.div
