@@ -72,17 +72,17 @@ export default function HeritageStory({ onOpenStory }) {
             transition={{ duration: 0.9, ease }}
           >
             <div className="heritage-gallery">
-              <div className="heritage-frame">
+              <div className="product-gallery-frame">
                 <img
                   src={selectedProduct.src}
                   alt={selectedProduct.alt}
-                  className="heritage-image"
+                  className="product-gallery-image"
                   loading="lazy"
                 />
                 <img
                   src="/frame1.png"
                   alt=""
-                  className="heritage-frame-art"
+                  className="product-gallery-frame-art"
                   aria-hidden="true"
                   draggable={false}
                 />
