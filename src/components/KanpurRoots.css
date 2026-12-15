@@ -5,8 +5,22 @@
   background-image: radial-gradient(rgba(240, 190, 110, 0.18) 1.5px, transparent 1.5px);
   background-size: 22px 22px;
   color: #fff8ed;
-  padding: clamp(64px, 7vw, 96px) 0 clamp(175px, 19vw, 255px);
+  padding: clamp(64px, 7vw, 96px) 0 clamp(210px, 23vw, 315px);
   overflow: hidden;
+}
+
+.kanpur-heritage-border {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(-130px, -7.5vw, -36px);
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: bottom center;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
 }
 
 .kanpur-grid {
@@ -169,7 +183,7 @@
 /* Tablet & mobile */
 @media (max-width: 900px) {
   .kanpur-section {
-    padding: 64px 0 110px;
+    padding: 64px 0 clamp(140px, 24vw, 210px);
   }
 
   .kanpur-grid {
