@@ -15,6 +15,7 @@ import KanpurRoots from '../components/KanpurRoots.jsx'
 import ReoShowcase from '../components/ReoShowcase.jsx'
 import BlinkitProduct from '../components/BlinkitProduct.jsx'
 import WhereToBuy from '../components/WhereToBuy.jsx'
+import WhyDelmins from '../components/WhyDelmins.jsx'
 
 export default function HomePage({ onOpenStory }) {
   return (
@@ -30,6 +31,7 @@ export default function HomePage({ onOpenStory }) {
       <HandCheers />
       <KanpurRoots />
       <BlinkitProduct />
+      <WhyDelmins />
       <WhereToBuy />
 
       <Certificates />

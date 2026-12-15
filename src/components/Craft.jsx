@@ -114,71 +114,71 @@ export default function Craft() {
         </a>
       </div>
       <section className="craft-section" id="craft">
-      <div className="container craft-grid">
-        {/* Left column: kit image + cards 03 & 04 */}
-        <div className="craft-col craft-col-left">
-          <motion.div className="craft-visual craft-order-img1" {...reveal}>
-            <div className="craft-image-frame">
-              <img
-                src="/Product4.png"
-                alt="Delmins pani puri kit with puris, masala mix and dried white peas"
-                className="craft-image"
-              />
-            </div>
-          </motion.div>
+        <div className="container craft-grid">
+          {/* Left column: kit image + cards 03 & 04 */}
+          <div className="craft-col craft-col-left">
+            <motion.div className="craft-visual craft-order-img1" {...reveal}>
+              <div className="craft-image-frame">
+                <img
+                  src="/Product4.png"
+                  alt="Delmins pani puri kit with puris, masala mix and dried white peas"
+                  className="craft-image"
+                />
+              </div>
+            </motion.div>
 
-          <div className="craft-cards-grid craft-order-cards2">
-            {steps.slice(2).map((s, i) => (
-              <CraftCard key={s.num} s={s} i={i + 2} />
-            ))}
-          </div>
-
-          {/* What's inside the kit */}
-          <motion.div className="craft-kit-panel craft-order-kit" {...reveal}>
-            <h3 className="craft-kit-title">✦ What&rsquo;s Inside the Kit ✦</h3>
-
-            <ul className="craft-kit-list">
-              {KIT_ITEMS.map(({ emoji, name }) => (
-                <li className="craft-kit-item" key={name}>
-                  <span aria-hidden="true">{emoji}</span>
-                  {name}
-                </li>
+            <div className="craft-cards-grid craft-order-cards2">
+              {steps.slice(2).map((s, i) => (
+                <CraftCard key={s.num} s={s} i={i + 2} />
               ))}
-            </ul>
-          </motion.div>
-        </div>
+            </div>
 
-        {/* Right column: header + cards 01 & 02 + spices image */}
-        <div className="craft-col craft-col-right">
-          <motion.div className="craft-header craft-order-header" {...reveal}>
-            <span className="craft-eyebrow">THE CRAFT</span>
-            <h2 className="craft-title">
-              Crafted with Tradition. <br />
-              Perfected with Care.
-            </h2>
-            <p className="craft-subtitle">
-              From the selection of raw ingredients to the final pack, our craft is guided by four uncompromising commitments — Quality, Trust, Originality, and Safety — so you can enjoy the same authentic street experience anywhere in the world.
-            </p>
-          </motion.div>
+            {/* What's inside the kit */}
+            <motion.div className="craft-kit-panel craft-order-kit" {...reveal}>
+              <h3 className="craft-kit-title">✦ What&rsquo;s Inside the Kit ✦</h3>
 
-          <div className="craft-cards-grid craft-order-cards1">
-            {steps.slice(0, 2).map((s, i) => (
-              <CraftCard key={s.num} s={s} i={i} />
-            ))}
+              <ul className="craft-kit-list">
+                {KIT_ITEMS.map(({ emoji, name }) => (
+                  <li className="craft-kit-item" key={name}>
+                    <span aria-hidden="true">{emoji}</span>
+                    {name}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
           </div>
 
-          <motion.div className="craft-visual craft-order-img2" {...reveal}>
-            <div className="craft-image-frame craft-image-frame--wide">
-              <img
-                src="/masala.png"
-                alt="Delmins pani puri kit with puris, masala mix and dried white peas"
-                className="craft-image"
-              />
+          {/* Right column: header + cards 01 & 02 + spices image */}
+          <div className="craft-col craft-col-right">
+            <motion.div className="craft-header craft-order-header" {...reveal}>
+              <span className="craft-eyebrow">THE CRAFT</span>
+              <h2 className="craft-title">
+                Crafted with Tradition. <br />
+                Perfected with Care.
+              </h2>
+              <p className="craft-subtitle">
+                From the selection of raw ingredients to the final pack, our craft is guided by four uncompromising commitments — Quality, Trust, Originality, and Safety — so you can enjoy the same authentic street experience anywhere in the world.
+              </p>
+            </motion.div>
+
+            <div className="craft-cards-grid craft-order-cards1">
+              {steps.slice(0, 2).map((s, i) => (
+                <CraftCard key={s.num} s={s} i={i} />
+              ))}
             </div>
-          </motion.div>
+
+            <motion.div className="craft-visual craft-order-img2" {...reveal}>
+              <div className="craft-image-frame craft-image-frame--wide">
+                <img
+                  src="/masala.png"
+                  alt="Delmins pani puri kit with puris, masala mix and dried white peas"
+                  className="craft-image"
+                />
+              </div>
+            </motion.div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
     </>
   )
 }
