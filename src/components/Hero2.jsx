@@ -123,47 +123,6 @@ export default function Hero2() {
         </motion.div>
       </div>
 
-      {/* Right Edge Faint Line-Art Street Cart (Thela) */}
-      <svg
-        className="hero2-thela-sketch"
-        viewBox="0 0 210 220"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <g stroke="#D9C386" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
-          {/* Canopy */}
-          <path d="M22 68 L44 36 H130 L146 68 Z" />
-          <path d="M44 36 L52 68 M66 36 L68 68 M87 36 L87 68 M108 36 L104 68 M128 36 L122 68" />
-          <path d="M22 68 Q30 78 38 68 Q46 78 54 68 Q62 78 70 68 Q78 78 86 68 Q94 78 102 68 Q110 78 118 68 Q126 78 134 68 Q140 77 146 68" />
-          {/* Poles & cart counter */}
-          <line x1="34" y1="73" x2="34" y2="122" />
-          <line x1="134" y1="73" x2="134" y2="122" />
-          <rect x="24" y="122" width="120" height="34" rx="2" />
-          <line x1="24" y1="132" x2="144" y2="132" />
-          {/* Display box & puri pyramid */}
-          <rect x="38" y="96" width="52" height="26" />
-          <circle cx="52" cy="116" r="4" /><circle cx="61" cy="116" r="4" /><circle cx="70" cy="116" r="4" /><circle cx="79" cy="116" r="4" />
-          <circle cx="56" cy="109" r="4" /><circle cx="65" cy="109" r="4" /><circle cx="74" cy="109" r="4" />
-          <circle cx="65" cy="102" r="4" />
-          {/* Matka / pani pot */}
-          <ellipse cx="112" cy="112" rx="13" ry="10" />
-          <path d="M104 103 H120" />
-          {/* Wheels */}
-          <circle cx="54" cy="168" r="24" />
-          <circle cx="54" cy="168" r="4" />
-          <path d="M54 144 V192 M30 168 H78 M37 151 L71 185 M71 151 L37 185" />
-          <circle cx="116" cy="166" r="21" />
-          <circle cx="116" cy="166" r="3.5" />
-          <path d="M116 145 V187 M95 166 H137 M101 151 L131 181 M131 151 L101 181" />
-          {/* Vendor silhouette */}
-          <circle cx="172" cy="76" r="10" />
-          <path d="M158 92 C158 86 186 86 186 92 L188 134 H156 Z" />
-          <path d="M158 98 L138 112" />
-          <path d="M162 134 V188 M180 134 V188" />
-        </g>
-      </svg>
-
       {/* Main Content Grid */}
       <div className="container hero2-grid">
         {/* Left Content Column */}
@@ -338,15 +297,10 @@ export default function Hero2() {
         draggable={false}
       />
 
-      {/* Bottom-Right Wooden Bowl of Pani Puris + Starburst Rays */}
+      {/* Bottom-Right Delmins Pani Puri Box */}
       <div className="hero2-bowl-wrap" aria-hidden="true">
-        <svg className="hero2-bowl-rays" viewBox="0 0 110 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <line x1="28" y1="48" x2="12" y2="18" stroke="#F8D26A" strokeWidth="2.4" strokeLinecap="round" />
-          <line x1="52" y1="42" x2="50" y2="8" stroke="#F8D26A" strokeWidth="2.4" strokeLinecap="round" />
-          <line x1="76" y1="46" x2="94" y2="18" stroke="#F8D26A" strokeWidth="2.4" strokeLinecap="round" />
-        </svg>
         <img
-          src="/hero-puri-bowl.png"
+          src="/hero-delmins-box.png"
           alt=""
           className="hero2-bowl-img"
           loading="eager"
