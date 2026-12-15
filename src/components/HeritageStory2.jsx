@@ -79,6 +79,13 @@ export default function HeritageStory({ onOpenStory }) {
                   className="heritage-image"
                   loading="lazy"
                 />
+                <img
+                  src="/frame1.png"
+                  alt=""
+                  className="heritage-frame-art"
+                  aria-hidden="true"
+                  draggable={false}
+                />
               </div>
               <div className="heritage-thumbnails" role="group" aria-label="Choose a product image">
                 {productImages.map((product) => (
