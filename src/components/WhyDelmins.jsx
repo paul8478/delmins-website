@@ -30,9 +30,9 @@ function UsersIcon() {
 }
 
 const REASONS = [
-  { icon: LeafIcon, title: 'Trusted Ingredients', text: 'Carefully sourced, always fresh' },
-  { icon: ShieldCheckIcon, title: 'Hygienic Processing', text: 'Packed with high safety standards' },
-  { icon: UsersIcon, title: 'Loved by Families', text: 'A snack everyone enjoys' },
+  { icon: LeafIcon, title: 'Quality', text: 'From hand-selected whole spices to export-grade grains, every single batch undergoes rigorous multi-tier quality testing.' },
+  { icon: ShieldCheckIcon, title: 'Originality', text: 'Faithful to India’s authentic street recipes — delivering the genuine burst of tang, spice, and crunch without imitation.' },
+  { icon: UsersIcon, title: 'Safety', text: 'Vacuum-sealed in ISO & HACCP certified cleanrooms — 100% untouched by bare hands with zero artificial preservatives.' },
 ]
 
 export default function WhyDelmins() {
@@ -65,8 +65,8 @@ export default function WhyDelmins() {
                   <Icon />
                 </span>
                 <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
+                  <h3 className="text-[#fbbf24]">{title}</h3>
+                  <p className="text-[#e5e7eb]">{text}</p>
                 </div>
               </li>
             ))}
@@ -77,6 +77,7 @@ export default function WhyDelmins() {
       <svg className="dm-why-wave dm-why-wave--bottom" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 64 H1440 V30 C 1150 0, 820 60, 480 24 S 120 20, 0 40 Z" fill="var(--cream, #F6F0E6)" />
       </svg>
+
     </section>
   )
 }
