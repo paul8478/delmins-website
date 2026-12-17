@@ -5,7 +5,7 @@
   background-image: radial-gradient(rgba(240, 190, 110, 0.18) 1.5px, transparent 1.5px);
   background-size: 22px 22px;
   color: #fff8ed;
-  padding: clamp(64px, 7vw, 96px) 0 clamp(210px, 23vw, 315px);
+  padding: clamp(64px, 7vw, 96px) 0;
   overflow: hidden;
 }
 

@@ -1,62 +1,6 @@
 import { motion } from 'framer-motion'
 import { ease, reveal } from './ease.js'
 
-function BrassLantern({ className = '', idSuffix = 'l' }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 80 180"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <defs>
-        <radialGradient id={`lanternGlow-${idSuffix}`} cx="50%" cy="62%" r="48%">
-          <stop offset="0%" stopColor="#FFF7C8" stopOpacity="1" />
-          <stop offset="32%" stopColor="#FFBE44" stopOpacity="0.85" />
-          <stop offset="68%" stopColor="#E6861E" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#E6861E" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id={`brassGrad-${idSuffix}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#FBE08B" />
-          <stop offset="50%" stopColor="#C98D32" />
-          <stop offset="100%" stopColor="#7C4E12" />
-        </linearGradient>
-      </defs>
-
-      {/* Ambient warm glow */}
-      <circle cx="40" cy="112" r="38" fill={`url(#lanternGlow-${idSuffix})`} />
-
-      {/* Hanging chain */}
-      <line x1="40" y1="0" x2="40" y2="54" stroke="#E2B45A" strokeWidth="1.6" strokeDasharray="3 2" />
-      <circle cx="40" cy="57" r="4" stroke="#E9C06A" strokeWidth="1.8" fill="none" />
-
-      {/* Top dome */}
-      <path
-        d="M36 62 C36 62 38 66 40 66 C42 66 44 62 44 62 L47 68 C54 71 58 78 58 83 H22 C22 78 26 71 33 68 Z"
-        fill={`url(#brassGrad-${idSuffix})`}
-        stroke="#5A360B"
-        strokeWidth="1"
-      />
-      <rect x="20" y="83" width="40" height="4" rx="2" fill={`url(#brassGrad-${idSuffix})`} stroke="#5A360B" strokeWidth="0.9" />
-
-      {/* Glowing glass chamber */}
-      <path d="M24 87 H56 L53 130 H27 Z" fill="#FFF3B8" fillOpacity="0.88" />
-      <ellipse cx="40" cy="110" rx="11" ry="15" fill="#FFE680" />
-      <path d="M40 97 C44 103 45 109 40 117 C35 109 36 103 40 97 Z" fill="#FFFFFF" />
-
-      {/* Glass frame ribs */}
-      <path d="M24 87 L27 130 M56 87 L53 130 M33 87 L34.5 130 M47 87 L45.5 130" stroke="#7A4C12" strokeWidth="1.5" />
-      <path d="M25.5 102 H54.5 M26.5 117 H53.5" stroke="#9C651D" strokeWidth="0.9" opacity="0.7" />
-
-      {/* Bottom base & finial */}
-      <rect x="23" y="130" width="34" height="4" rx="1.8" fill={`url(#brassGrad-${idSuffix})`} stroke="#5A360B" strokeWidth="0.9" />
-      <path d="M27 134 H53 L46 142 H34 Z" fill={`url(#brassGrad-${idSuffix})`} stroke="#5A360B" strokeWidth="0.9" />
-      <path d="M38 142 H42 L40 151 Z" fill="#E9BE64" />
-    </svg>
-  )
-}
-
 export default function Hero2() {
   const scrollToCraft = () => {
     const el = document.getElementById('craft')
@@ -91,37 +35,6 @@ export default function Hero2() {
           <path d="M-16 42 Q2 62 20 48 Q38 66 56 54 Q74 68 92 56 Q110 66 126 52 Q144 60 158 44 Q174 48 188 32" stroke="#FCD373" strokeWidth="2.2" fill="none" />
         </g>
       </svg>
-
-      {/* Top-Left Hanging Brass Lantern */}
-      <motion.div
-        className="hero2-lantern-tl"
-        animate={{ rotate: [-1.4, 1.4, -1.4] }}
-        transition={{ repeat: Infinity, duration: 5.2, ease: 'easeInOut' }}
-        aria-hidden="true"
-      >
-        <BrassLantern idSuffix="tl" />
-      </motion.div>
-
-      {/* Top-Right Dashed Swirl + Hanging Brass Lantern */}
-      <div className="hero2-top-right-decor" aria-hidden="true">
-        <svg className="hero2-tr-swirl" viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M170 -5 C135 28 70 35 66 64 C62 88 94 94 106 76 C118 58 92 40 72 55 C52 70 64 102 108 112"
-            stroke="#E5BC67"
-            strokeWidth="1.5"
-            strokeDasharray="4 4"
-            strokeLinecap="round"
-            opacity="0.7"
-          />
-        </svg>
-        <motion.div
-          className="hero2-lantern-tr"
-          animate={{ rotate: [1.3, -1.3, 1.3] }}
-          transition={{ repeat: Infinity, duration: 5.8, ease: 'easeInOut' }}
-        >
-          <BrassLantern idSuffix="tr" />
-        </motion.div>
-      </div>
 
       {/* Main Content Grid */}
       <div className="container hero2-grid">

@@ -2875,7 +2875,7 @@ section {
       rgba(34, 139, 34, 0.16) 12px,
       transparent 12px,
       transparent 24px);
-  padding: clamp(70px, 9vw, 110px) 0;
+  padding: clamp(36px, 5vw, 56px) 0 clamp(12px, 2vw, 24px);
   text-align: center;
   overflow: hidden;
   border-top: 1px solid rgba(139, 46, 22, 0.12);
@@ -5309,7 +5309,7 @@ section {
 
 .heritage-gallery {
   width: 100%;
-  max-width: 480px;
+  max-width: 760px;
 }
 
 .heritage-frame {
@@ -5341,11 +5341,13 @@ section {
 .product-gallery-frame {
   position: relative;
   width: 100%;
-  max-width: 480px;
-  aspect-ratio: 1426 / 1103;
+  max-width: none;
+  aspect-ratio: 1.52 / 1;
   overflow: hidden;
-  background: #06391f;
-  filter: drop-shadow(0 18px 24px rgba(67, 37, 12, 0.2));
+  border: 1px solid rgba(142, 42, 20, 0.18);
+  border-radius: 24px;
+  background: #f8f1e1;
+  box-shadow: 0 18px 45px -12px rgba(115, 35, 12, 0.2), 0 4px 16px rgba(0, 0, 0, 0.05);
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
 }
 
@@ -5355,13 +5357,13 @@ section {
 
 .product-gallery-image {
   position: absolute;
-  inset: 5.5% 2% 5%;
+  inset: 0;
   z-index: 0;
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
   display: block;
   object-fit: cover;
-  transform: scale(1.16);
+  transform: none;
   transform-origin: center;
 }
 
@@ -5380,16 +5382,56 @@ section {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 10px;
-  margin-top: 12px;
+  flex: 1;
+  min-width: 0;
+  margin-top: 0;
+}
+
+.heritage-thumbnails-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.heritage-gallery-nav {
+  display: grid;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  padding: 0;
+  color: #71301c;
+  border: 1px solid rgba(111, 68, 41, 0.2);
+  border-radius: 50%;
+  background: #fffaf3;
+  box-shadow: 0 3px 9px rgba(67, 37, 12, 0.08);
+  cursor: pointer;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.heritage-gallery-nav:hover {
+  transform: translateY(-2px);
+  background: #f3e4cd;
+}
+
+.heritage-gallery-nav svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .heritage-thumbnail {
   position: relative;
   z-index: 1;
   min-width: 0;
-  aspect-ratio: 1.25 / 1;
+  aspect-ratio: 1 / 1;
   padding: 4px;
   overflow: hidden;
   border: 1px solid rgba(142, 42, 20, 0.2);

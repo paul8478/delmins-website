@@ -95,10 +95,10 @@ export default function Certificates() {
             </svg>
             <span className="cert-divider-line" />
           </motion.div>
-          <motion.p className="cert-subtitle" {...reveal}>
+          {/* <motion.p className="cert-subtitle" {...reveal}>
             Every batch of Delmins is produced under rigorous quality management, international
             export hygiene, and state & central government-certified food safety protocols.
-          </motion.p>
+          </motion.p> */}
         </div>
 
         {/* 6 Attractive Rectangular Retro Cards in a Row */}
@@ -148,7 +148,7 @@ export default function Certificates() {
                 {/* Standard Name & Brief Details */}
                 <div className="cert-card-body">
                   {/* <p className="cert-card-subject">{c.title}</p> */}
-                  <p className="cert-card-desc">{c.desc}</p>
+                  {/* <p className="cert-card-desc">{c.desc}</p> */}
                 </div>
 
                 {/* Bottom Retro Wax-Stamp / Seal */}

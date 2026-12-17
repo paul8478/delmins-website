@@ -8,10 +8,16 @@ const productImages = [
   { src: '/panipuribox.png', alt: 'Delmins Pani Puri box' },
   { src: '/product1.png', alt: 'Delmins classic pani puri' },
   { src: '/Product4.png', alt: 'Delmins pani puri product' },
+  { src: '/product2.jpg', alt: 'Delmins Pani Puri serving suggestion' },
 ]
 
 export default function HeritageStory({ onOpenStory }) {
   const [selectedProduct, setSelectedProduct] = useState(productImages[0])
+  const selectedIndex = productImages.findIndex((product) => product.src === selectedProduct.src)
+  const selectRelativeProduct = (offset) => {
+    const nextIndex = (selectedIndex + offset + productImages.length) % productImages.length
+    setSelectedProduct(productImages[nextIndex])
+  }
 
   return (
     <section className="heritage-section" id="story">
@@ -79,15 +85,12 @@ export default function HeritageStory({ onOpenStory }) {
                   className="product-gallery-image"
                   loading="lazy"
                 />
-                <img
-                  src="/frame1.png"
-                  alt=""
-                  className="product-gallery-frame-art"
-                  aria-hidden="true"
-                  draggable={false}
-                />
               </div>
-              <div className="heritage-thumbnails" role="group" aria-label="Choose a product image">
+              <div className="heritage-thumbnails-row">
+                <button className="heritage-gallery-nav" type="button" onClick={() => selectRelativeProduct(-1)} aria-label="Previous product image">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+                </button>
+                <div className="heritage-thumbnails" role="group" aria-label="Choose a product image">
                 {productImages.map((product) => (
                   <button
                     className={`heritage-thumbnail${selectedProduct.src === product.src ? ' is-active' : ''}`}
@@ -100,6 +103,10 @@ export default function HeritageStory({ onOpenStory }) {
                     <img src={product.src} alt="" loading="lazy" />
                   </button>
                 ))}
+                </div>
+                <button className="heritage-gallery-nav" type="button" onClick={() => selectRelativeProduct(1)} aria-label="Next product image">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+                </button>
               </div>
             </div>
           </motion.div>

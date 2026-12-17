@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ease, reveal } from '../components/ease.js'
+import HandCheers from '../components/HandCheers.jsx'
 
 export const ARTICLES = [
   {
@@ -290,6 +291,8 @@ export default function BlogPage({ onBackHome }) {
           ))}
         </div>
       </section>
+
+      <HandCheers />
 
       {/* Article Reader Modal / Drawer */}
       <AnimatePresence>

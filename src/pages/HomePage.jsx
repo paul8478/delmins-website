@@ -1,12 +1,12 @@
 import Hero2 from '../components/Hero2.jsx'
 import Marquee from '../components/Marquee.jsx'
+import { CraftTrain } from '../components/Craft.jsx'
 
 import HeritageStory from '../components/HeritageStory.jsx'
 import HeritageStory2 from '../components/HeritageStory2.jsx'
 
 import Craft from '../components/Craft.jsx'
 import Global from '../components/Global.jsx'
-import HandCheers from '../components/HandCheers.jsx'
 import Certificates from '../components/Certificates.jsx'
 import ReviewsCarousel from '../components/ReviewsCarousel.jsx'
 import Faq from '../components/Faq.jsx'
@@ -21,12 +21,12 @@ export default function HomePage({ onOpenStory }) {
       <Hero2 />
       <Marquee />
       <HeritageStory onOpenStory={onOpenStory} />
-      <Craft />
+      <CraftTrain />
+      {/* <Craft /> */}
       <HeritageStory2 onOpenStory={onOpenStory} />
 
       {/* <Global /> */}
       <ReoShowcase />
-      <HandCheers />
       <KanpurRoots />
       <BlinkitProduct />
 
