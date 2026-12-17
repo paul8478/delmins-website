@@ -58,7 +58,7 @@ export default function Faq() {
           <div className="faq-left-col">
             <div className="faq-sticky-header">
               <motion.h2 className="faq-title" {...reveal}>
-                Questions, <span className="faq-title-accent">answered.</span>
+                Frequently Asked <span className="faq-title-accent">Questions</span>
               </motion.h2>
 
               <motion.div className="faq-divider" aria-hidden="true" {...reveal}>
@@ -82,7 +82,7 @@ export default function Faq() {
 
                 <div className="faq-concierge-tag">
                   <span className="faq-concierge-star">★</span>
-                  <span>TRADE & BULK DESK · व्यापार केंद्र</span>
+                  <span>TRADE & BULK DESK</span>
                 </div>
                 <h3 className="faq-concierge-heading">Have an export or wholesale question?</h3>
                 <p className="faq-concierge-text">
@@ -128,7 +128,6 @@ export default function Faq() {
                       {/* Retro Archival Number Medallion */}
                       <span className="faq-num-badge">{faq.id}</span>
                       <div className="faq-trigger-copy">
-                        <span className="faq-cat-pill">{faq.category}</span>
                         <h3 className="faq-item-question">{faq.q}</h3>
                       </div>
                     </div>
@@ -164,10 +163,6 @@ export default function Faq() {
                       >
                         <div className="faq-answer-inner">
                           <p className="faq-answer-text">{faq.a}</p>
-                          <div className="faq-answer-badge">
-                            <span className="faq-answer-check">✓</span>
-                            <span>{faq.badge}</span>
-                          </div>
                         </div>
                       </motion.div>
                     )}

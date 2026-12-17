@@ -85,6 +85,12 @@ export default function HeritageStory({ onOpenStory }) {
                   className="product-gallery-image"
                   loading="lazy"
                 />
+                <img
+                  src="/frame1.png"
+                  alt=""
+                  className="product-gallery-frame-art"
+                  aria-hidden="true"
+                />
               </div>
               <div className="heritage-thumbnails-row">
                 <button className="heritage-gallery-nav" type="button" onClick={() => selectRelativeProduct(-1)} aria-label="Previous product image">

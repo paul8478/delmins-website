@@ -20,7 +20,7 @@ export default function ReoShowcase() {
         />
         <div className="reo-showcase__overlay">
           <div className="reo-showcase__content">
-            <h2 className="reo-showcase__title text-[white]">
+            <h2 className="reo-showcase__title">
               Big Crunch.
               <span className="reo-showcase__title-accent">Desi Soul.</span>
             </h2>
