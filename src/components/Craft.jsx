@@ -111,14 +111,21 @@ export function CraftTrain() {
           draggable={false}
         />
       </a>
+      <img
+        className="craft-station-sign"
+        src="/signboard.png"
+        alt="Kanpur Central railway station signboard"
+        loading="lazy"
+        draggable={false}
+      />
     </div>
   )
 }
 
-export default function Craft() {
+export default function Craft({ showTrain = true }) {
   return (
     <>
-      <CraftTrain />
+      {showTrain && <CraftTrain />}
       <section className="craft-section" id="craft">
       <div className="container craft-grid">
         {/* Left column: kit image + cards 03 & 04 */}

@@ -13,7 +13,6 @@ import Faq from '../components/Faq.jsx'
 import OneMorePlate from '../components/OneMorePlate.jsx'
 import KanpurRoots from '../components/KanpurRoots.jsx'
 import ReoShowcase from '../components/ReoShowcase.jsx'
-import BlinkitProduct from '../components/BlinkitProduct.jsx'
 
 export default function HomePage({ onOpenStory }) {
   return (
@@ -28,7 +27,6 @@ export default function HomePage({ onOpenStory }) {
       {/* <Global /> */}
       <ReoShowcase />
       <KanpurRoots />
-      <BlinkitProduct />
 
       <Certificates />
       {/* <ReviewsCarousel /> */}
