@@ -14,28 +14,6 @@ export default function Hero2() {
 
   return (
     <section className="hero2-section" id="legend">
-      {/* Top-Left Scalloped Festive Awning */}
-      <svg
-        className="hero2-awning-tl"
-        viewBox="0 0 210 92"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <g transform="rotate(-14 0 0)">
-          {/* Alternating striped wedges */}
-          <path d="M-20 -10 L30 -10 L20 48 L-20 42 Z" fill="#F5A623" />
-          <path d="M30 -10 L68 -10 L56 54 L20 48 Z" fill="#D94826" />
-          <path d="M68 -10 L108 -10 L92 56 L56 54 Z" fill="#FFF1D0" />
-          <path d="M108 -10 L146 -10 L126 52 L92 56 Z" fill="#F5A623" />
-          <path d="M146 -10 L184 -10 L158 44 L126 52 Z" fill="#D94826" />
-          <path d="M184 -10 L218 -10 L188 32 L158 44 Z" fill="#FFF1D0" />
-          {/* Scallop valance */}
-          <path d="M-16 42 Q2 62 20 48 Q38 66 56 54 Q74 68 92 56 Q110 66 126 52 Q144 60 158 44 Q174 48 188 32 L188 26 L-16 36 Z" fill="#C43819" />
-          <path d="M-16 42 Q2 62 20 48 Q38 66 56 54 Q74 68 92 56 Q110 66 126 52 Q144 60 158 44 Q174 48 188 32" stroke="#FCD373" strokeWidth="2.2" fill="none" />
-        </g>
-      </svg>
-
       {/* Main Content Grid */}
       <div className="container hero2-grid">
         {/* Left Content Column */}

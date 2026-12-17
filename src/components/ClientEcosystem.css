@@ -1,0 +1,133 @@
+.client-ecosystem {
+  padding: clamp(56px, 7vw, 92px) clamp(18px, 4vw, 56px);
+  background: var(--cream, #f6f0e6);
+}
+
+.client-ecosystem-header {
+  margin: 0 auto clamp(36px, 4vw, 58px);
+  text-align: center;
+}
+
+.client-ecosystem-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(14px, 2.1vw, 28px) clamp(12px, 1.5vw, 22px);
+  width: min(100%, 1336px);
+  margin: 0 auto;
+  padding: clamp(26px, 4vw, 64px) clamp(20px, 3vw, 44px);
+  border: 1px solid #e8e0d4;
+  border-radius: 30px;
+  background: linear-gradient(145deg, #fcfaf6, #f8f6f1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+.client-accreditation-grid {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.client-accreditation-track {
+  display: flex;
+  width: max-content;
+  animation: accreditation-logo-scroll 32s linear infinite;
+  will-change: transform;
+}
+
+.client-accreditation-group {
+  display: flex;
+  flex: 0 0 auto;
+  gap: clamp(10px, 1.4vw, 20px);
+  padding-right: clamp(10px, 1.4vw, 20px);
+}
+
+.client-accreditation-grid:hover .client-accreditation-track {
+  animation-play-state: paused;
+}
+
+@keyframes accreditation-logo-scroll {
+  to { transform: translateX(-50%); }
+}
+
+.client-accreditation-card {
+  display: flex;
+  flex: 0 0 clamp(132px, 15vw, 220px);
+  min-height: clamp(78px, 7vw, 108px);
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border: 1px solid #e8dfd2;
+  border-radius: 14px;
+  background: #fcfaf6;
+  box-shadow: 0 4px 12px rgba(44, 35, 21, 0.04);
+}
+
+.client-accreditation-card img {
+  display: block;
+  width: 100%;
+  height: clamp(48px, 5.2vw, 74px);
+  object-fit: contain;
+}
+
+.client-logo-card {
+  display: flex;
+  min-width: 0;
+  min-height: clamp(70px, 6vw, 98px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 12px;
+  border: 1px solid #eee7dc;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 7px 13px rgba(44, 35, 21, 0.07);
+  text-align: center;
+}
+
+.client-logo-name {
+  display: block;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(15px, 1.5vw, 27px);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.client-logo-detail {
+  font: 700 7px/1.2 Cabin, system-ui, sans-serif;
+  letter-spacing: 0.12em;
+}
+
+.client-logo-goodricke .client-logo-name { color: #078b3c; font-family: Georgia, serif; letter-spacing: -0.07em; }
+.client-logo-twinings .client-logo-name { color: #29221e; font-family: Georgia, serif; font-size: clamp(13px, 1.25vw, 21px); letter-spacing: .04em; }
+.client-logo-twinings .client-logo-detail { color: #29221e; }
+.client-logo-girnar .client-logo-name { color: #075438; font-size: clamp(19px, 1.8vw, 31px); }
+.client-logo-tgl .client-logo-name { color: #a58240; font-size: clamp(16px, 1.35vw, 23px); }
+.client-logo-tgl .client-logo-detail { color: #a58240; font-size: 6px; }
+.client-logo-aditya .client-logo-name { color: #a91419; font: 700 clamp(10px, .9vw, 13px)/1.2 Cabin, system-ui, sans-serif; }
+.client-logo-goodwyn .client-logo-name { color: #66727a; font-weight: 400; letter-spacing: .04em; }
+.client-logo-vlcc .client-logo-name { color: #f26722; font-size: clamp(30px, 3vw, 48px); }
+.client-logo-tetley .client-logo-name { padding: 5px 12px; border: 2px solid #39458e; border-radius: 999px; color: #39458e; font-size: clamp(18px, 1.8vw, 29px); }
+.client-logo-lipton .client-logo-name { color: #ce2027; text-shadow: 1px 1px #f4bd28; }
+.client-logo-vahdam .client-logo-name { color: #285b49; letter-spacing: .12em; }
+.client-logo-vahdam .client-logo-detail { color: #285b49; }
+.client-logo-bhansali .client-logo-name { color: #287a53; font: 700 clamp(8px, .8vw, 12px)/1.2 Georgia, serif; }
+.client-logo-kg .client-logo-name { color: #e8eee8; background: #679277; border-radius: 12px; padding: 10px; font-size: 20px; }
+.client-logo-kg .client-logo-detail { color: #679277; }
+
+@media (max-width: 900px) {
+  .client-ecosystem-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .client-ecosystem { padding-inline: 14px; }
+  .client-ecosystem-break { display: none; }
+  .client-ecosystem-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 18px; border-radius: 22px; }
+  .client-logo-card { min-height: 72px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-accreditation-track { animation: none; }
+}
