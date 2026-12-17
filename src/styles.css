@@ -8356,6 +8356,11 @@ body .blog-article-page h1:not(.hero2-section *):not(.one-more-plate *):not(.reo
   margin: 0 0 26px;
 }
 
+.blog-article-hero-image--contain {
+  max-height: none;
+  object-fit: contain;
+}
+
 body .blog-article-page .blog-article-deck {
   margin-bottom: 26px;
   color: #8c5b24 !important;
@@ -8773,6 +8778,11 @@ body :is([class*="eyebrow"], [class*="kicker"], [class*="-tag"]):not(.hero2-sect
 
 .blog-clean-img {
   object-fit: cover;
+}
+
+.blog-clean-img--contain {
+  object-fit: contain;
+  object-position: center;
 }
 
 .blog-clean-body {

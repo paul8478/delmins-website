@@ -11,7 +11,8 @@ export const ARTICLES = [
     readTime: '4 min read',
     title: 'Why White Peas Make Better Pani Puri',
     subtitle: 'And why most pani puri stalls have been getting it wrong. Explore the story of dried matar, the original and guilt-free filling.',
-    image: '/masala.png',
+    image: 'https://www.delminsfood.com/assets/images/blog-white-peas.webp',
+    imageFit: 'contain',
   },
   {
     id: 'whats-actually-inside-your-pani-puri-kit',
@@ -19,7 +20,8 @@ export const ARTICLES = [
     readTime: '3 min read',
     title: "What’s Actually Inside Your Pani Puri Kit",
     subtitle: 'Food that feels better for you at the snack. What a clean pani puri kit should contain, and what a questionable one might hide.',
-    image: '/panipurikit.png',
+    image: '/blog-inside-kit.jpg',
+    imageFit: 'contain',
   },
   {
     id: 'delmins-prep-guide',
@@ -29,7 +31,7 @@ export const ARTICLES = [
     date: 'OCT 28, 2024',
     title: 'How to Prepare the Delmins Pani Puri Kit: Step-by-Step Guide',
     subtitle: 'Make your pani, rehydrate the white peas and enjoy crispy puris at home in about 10 minutes. Here is exactly how.',
-    image: '/panipuribox.png',
+    image: '/blog-prep-guide.jpg',
     leadQuote: '“No complicated preparation. Just a few simple steps to bring together the flavours and crunch you love.”',
     author: 'How-to Guide · Delmins',
     prepTime: 'Approximately 10 minutes',
@@ -96,7 +98,7 @@ export const ARTICLES = [
     date: 'OCT 20, 2024',
     title: 'Pani Puri at Home vs Street Vendors: Taste, Hygiene and Convenience',
     subtitle: 'Street-style flavour or the comfort of home? We compare taste, hygiene and convenience so you can enjoy pani puri your way.',
-    image: '/panipurikit.png',
+    image: '/blog-home-vs-street.jpg',
     leadQuote: '“Street vendors offer the atmosphere and spontaneity. Enjoying at home offers convenience, control and freedom on your own schedule.”',
     author: 'Food Stories · Delmins',
     intro: [
@@ -163,7 +165,7 @@ export const ARTICLES = [
     readTime: '5 min read',
     title: 'The Best Pani Puri Kit You Can Order Online Right Now',
     subtitle: 'Not all pani puri kits online are made the same. What to check before you order, and the one that ticks every box.',
-    image: '/panipuribox.png',
+    image: '/blog-best-kit-online.jpg',
   },
   {
     id: 'make-pani-puri-home-10-minutes',
@@ -171,7 +173,7 @@ export const ARTICLES = [
     readTime: '10 min prep',
     title: 'How to Make Pani Puri at Home in 10 Minutes',
     subtitle: 'No vendor, no mess, no compromise. Real pani puri at home, in under ten minutes, in four simple steps.',
-    image: '/product1.png',
+    image: '/blog-make-at-home.jpg',
   },
   {
     id: 'crafted-with-tradition-perfected-with-care',
@@ -179,7 +181,8 @@ export const ARTICLES = [
     readTime: '4 min read',
     title: 'Crafted with Tradition. Perfected with Care.',
     subtitle: 'Discover the quality, trust, originality and safety behind every Delmins Pani Puri Kit.',
-    image: '/Product4.png',
+    image: '/blog-crafted-with-tradition.jpg',
+    imageFit: 'contain',
   },
 ]
 
@@ -313,7 +316,12 @@ export default function BlogPage() {
               transition={{ ...reveal.transition, delay: index * 0.06 }}
             >
               <div className="blog-clean-img-wrap">
-                <img className="blog-clean-img" src={article.image} alt="" loading="lazy" />
+                <img
+                  className={`blog-clean-img${article.imageFit === 'contain' ? ' blog-clean-img--contain' : ''}`}
+                  src={article.image}
+                  alt={article.title}
+                  loading="lazy"
+                />
               </div>
               <div className="blog-clean-body">
                 <span className="blog-clean-tag">{article.category}</span>
@@ -611,7 +619,7 @@ function CraftStoryArticle({ onBack }) {
         <button className="blog-article-back" onClick={onBack}>← Back to all articles</button>
         <span className="blog-article-category">The Craft · Delmins</span>
         <h1>Crafted with Tradition. Perfected with Care.</h1>
-        <img className="blog-article-hero-image" src="/Product4.png" alt="Delmins pani puri kit with puris, mint and pani masala, and dried white peas" />
+        <img className="blog-article-hero-image blog-article-hero-image--contain" src="/blog-crafted-with-tradition.jpg" alt="What Goes Into Our Pani Masala? — Delmins Pani Puri Kit ingredients" />
         <p className="blog-article-deck">From the selection of raw ingredients to the final pack, our craft is guided by four commitments: quality, trust, originality and safety.</p>
         <h2>Quality in Every Batch</h2>
         <p>From hand-selected whole spices to export-grade grains, each batch undergoes multi-tier quality testing. Every ingredient is chosen to help deliver the same authentic street-food experience in every kit.</p>
