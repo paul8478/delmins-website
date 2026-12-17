@@ -38,7 +38,7 @@ export default function OurStoryPage({ onBackHome }) {
 
           <div className="bazaar-content">
             <span className="bazaar-meta-tag">THE FOUNDING VISION</span>
-            <h3 className="bazaar-content-title">Inspired by Nature, Guided by Honesty</h3>
+            <h3 className="bazaar-content-title text-[53.824px]">Inspired by Nature, Guided by Honesty</h3>
             <p className="bazaar-content-p">
               Inspired by her childhood memories of farms and gardens, Sangita Seth developed a deep appreciation for nature and the food it provides. As concerns about food adulteration and unnecessary additives grew, so did her desire to build something different — a food business guided by honesty, quality, and respect for what we eat.
             </p>
