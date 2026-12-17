@@ -8299,6 +8299,113 @@ section {
   }
 }
 
+.blog-clean-card[role="link"] {
+  cursor: pointer;
+}
+
+.blog-clean-card[role="link"]:focus-visible,
+.blog-article-back:focus-visible {
+  outline: 3px solid #39dc00;
+  outline-offset: 3px;
+}
+
+.blog-article-page {
+  background: #fcf8ef;
+  min-height: 70vh;
+  padding: clamp(88px, 9vw, 120px) 20px 80px;
+}
+
+.blog-article-inner {
+  width: min(760px, 100%);
+  margin: 0 auto;
+}
+
+.blog-article-back {
+  display: inline-block;
+  margin: 0 0 30px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #0b3b2a;
+  cursor: pointer;
+  font: 700 14px Cabin, sans-serif;
+}
+
+.blog-article-category {
+  display: block;
+  margin-bottom: 12px;
+  color: #9b6b30;
+  font: 700 12px Cabin, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+body .blog-article-page h1:not(.hero2-section *):not(.one-more-plate *):not(.reo-showcase *) {
+  margin: 0 0 22px;
+  color: #4a150e !important;
+  font-size: clamp(34px, 5vw, 52px) !important;
+  line-height: 1.12 !important;
+}
+
+.blog-article-hero-image {
+  display: block;
+  width: 100%;
+  max-height: 430px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 0 0 26px;
+}
+
+body .blog-article-page .blog-article-deck {
+  margin-bottom: 26px;
+  color: #8c5b24 !important;
+  font-size: 21px !important;
+  font-weight: 600;
+}
+
+body .blog-article-page p:not(.hero2-section *):not(.one-more-plate *):not(.reo-showcase *) {
+  margin: 0 0 18px;
+  color: #554336 !important;
+  font-size: 17px !important;
+  line-height: 1.8 !important;
+}
+
+body .blog-article-page :is(ul, ol):not(.hero2-section *):not(.one-more-plate *):not(.reo-showcase *) {
+  margin: 0 0 20px;
+  padding-left: 26px;
+  color: #554336;
+  font: 17px/1.8 Cabin, 'Noto Serif Devanagari', system-ui, sans-serif;
+}
+
+.blog-article-page li {
+  margin-bottom: 8px;
+}
+
+body .blog-article-page .blog-article-prep-time {
+  display: inline-block;
+  margin: 0 0 24px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #f4ead5;
+  color: #5a2a17 !important;
+  font-size: 15px !important;
+}
+
+body .blog-article-page .blog-article-important {
+  margin: 18px 0 24px;
+  padding: 12px 16px;
+  border-left: 3px solid #e8452c;
+  background: #fef3f2;
+  color: #7f2818 !important;
+}
+
+body .blog-article-page h2:not(.hero2-section *):not(.one-more-plate *):not(.reo-showcase *) {
+  margin: 38px 0 16px;
+  color: #4a150e !important;
+  font-size: clamp(25px, 3.4vw, 34px) !important;
+  line-height: 1.2 !important;
+}
+
 
 /* --------------------------------------------------------------------------
    ARTICLE MODAL STEP-BY-STEP HOW-TO GUIDE
@@ -8640,4 +8747,73 @@ body :is([class*="eyebrow"], [class*="kicker"], [class*="-tag"]):not(.hero2-sect
 
 .our-story-page .bazaar-story-card .bazaar-content .bazaar-content-title {
   font-size: 46.4px !important;
+}
+
+/* Compact two-column blog cards, matching the supplied reference. */
+.blog-two-grid-section {
+  width: min(1120px, calc(100% - 36px));
+  max-width: none;
+  margin: 0 auto 60px;
+}
+
+.blog-two-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 20px);
+}
+
+.blog-clean-card {
+  border-radius: 5px;
+  box-shadow: 0 3px 12px rgba(14, 27, 20, 0.09);
+}
+
+.blog-clean-img-wrap {
+  height: auto;
+  aspect-ratio: 1.62 / 1;
+}
+
+.blog-clean-img {
+  object-fit: cover;
+}
+
+.blog-clean-body {
+  padding: clamp(10px, 1.5vw, 18px);
+}
+
+.blog-clean-tag {
+  margin-bottom: 6px;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+body .blog-page h2.blog-clean-title:not(.hero2-section *):not(.one-more-plate *):not(.reo-showcase *) {
+  margin: 0 0 5px;
+  color: #4a150e !important;
+  font-family: 'Rozha One', 'Yatra One', Georgia, serif !important;
+  font-size: 17px !important;
+  line-height: 1.2 !important;
+}
+
+body .blog-clean-desc {
+  margin: 0 0 8px;
+  color: rgba(14, 27, 20, 0.72) !important;
+  font-family: Cabin, 'Noto Serif Devanagari', system-ui, sans-serif !important;
+  font-size: clamp(9px, 0.95vw, 12px) !important;
+  line-height: 1.4 !important;
+}
+
+.blog-clean-link {
+  gap: 4px;
+  padding-top: 7px;
+  font-size: 9px;
+}
+
+@media (max-width: 720px) {
+  .blog-two-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .blog-two-grid-section {
+    width: calc(100% - 36px);
+  }
 }

@@ -13,7 +13,7 @@ export default function App() {
     const hash = window.location.hash
     if (hash === '#our-journey') return 'story'
     if (hash === '#about') return 'about'
-    if (hash === '#blog') return 'blog'
+    if (hash === '#blog' || hash.startsWith('#blog/')) return 'blog'
     if (hash === '#privacy-policy' || hash === '#privacy') return 'privacy'
     if (hash === '#terms-and-conditions' || hash === '#terms') return 'terms'
     return 'home'

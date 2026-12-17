@@ -11,7 +11,6 @@ import Certificates from '../components/Certificates.jsx'
 import ReviewsCarousel from '../components/ReviewsCarousel.jsx'
 import Faq from '../components/Faq.jsx'
 import OneMorePlate from '../components/OneMorePlate.jsx'
-import KanpurRoots from '../components/KanpurRoots.jsx'
 import ReoShowcase from '../components/ReoShowcase.jsx'
 import ClientEcosystem from '../components/ClientEcosystem.jsx'
 
@@ -28,8 +27,6 @@ export default function HomePage({ onOpenStory }) {
       {/* <Global /> */}
       <ReoShowcase />
       {/* <ClientEcosystem /> */}
-      <KanpurRoots />
-
       {/* <Certificates /> */}
       <ClientEcosystem />
 
