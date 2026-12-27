@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import GsapSplitText from './GsapSplitText.jsx'
@@ -83,6 +83,7 @@ const COMMITMENTS = [
 
 export default function VisionMissionSection() {
   const sectionRef = useRef(null)
+  const [activeCommit, setActiveCommit] = useState(null)
 
   useLayoutEffect(() => {
     const el = sectionRef.current
@@ -90,54 +91,150 @@ export default function VisionMissionSection() {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReducedMotion) return
 
+    const cleanupFns = []
+
     const ctx = gsap.context(() => {
-      // Header reveal
+      // 1. Header reveal
       const header = el.querySelector('.vm2-header')
       if (header) {
         const tl = gsap.timeline({
           scrollTrigger: { trigger: header, start: 'top 86%', once: true },
           defaults: { ease: 'power3.out' },
         })
-        tl.from(header.querySelector('.vm2-eyebrow'), { y: 16, opacity: 0, duration: 0.55 })
+        tl.from(header.querySelector('.vm2-eyebrow'), { y: 14, opacity: 0, duration: 0.5 })
           .from(
             header.querySelectorAll('.gsap-split-word-inner'),
             { yPercent: 112, opacity: 0, duration: 0.72, stagger: 0.05, ease: 'power4.out' },
-            '-=0.35'
+            '-=0.3'
           )
-          .from(header.querySelector('.vm2-subtitle'), { y: 18, opacity: 0, duration: 0.65 }, '-=0.38')
+          .from(header.querySelector('.vm2-subtitle'), { y: 16, opacity: 0, duration: 0.6 }, '-=0.35')
       }
 
-      // Dual Vision & Mission editorial panels
+      // 2. Archival Curtain Unmask (clip-path reveal) on Vision & Mission panels
       const panels = el.querySelectorAll('.vm2-panel')
       if (panels.length) {
-        gsap.from(panels, {
-          y: 36,
-          opacity: 0,
-          duration: 0.75,
-          stagger: 0.12,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: { trigger: '.vm2-dual-grid', start: 'top 88%', once: true },
+        gsap.fromTo(
+          panels,
+          { clipPath: 'inset(0% 0% 100% 0% round 24px)', opacity: 0.92 },
+          {
+            clipPath: 'inset(0% 0% 0% 0% round 24px)',
+            opacity: 1,
+            duration: 0.95,
+            stagger: 0.16,
+            ease: 'power4.inOut',
+            clearProps: 'clipPath,opacity',
+            scrollTrigger: { trigger: '.vm2-dual-grid', start: 'top 86%', once: true },
+          }
+        )
+
+        // Subtle counter-scroll scrub on oversized 01 / 02 watermark numerals
+        el.querySelectorAll('.vm2-panel-num').forEach((num, idx) => {
+          gsap.fromTo(
+            num,
+            { y: idx === 0 ? -18 : 18 },
+            {
+              y: idx === 0 ? 22 : -22,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '.vm2-dual-grid',
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1,
+              },
+            }
+          )
+        })
+
+        // Diagonal sheen sweep + top gold ink-line on hover
+        panels.forEach((panel) => {
+          const sheen = panel.querySelector('.vm2-panel-sheen')
+          const ink = panel.querySelector('.vm2-panel-ink')
+
+          const onEnter = (e) => {
+            if (e.pointerType === 'touch') return
+            if (ink) gsap.to(ink, { scaleX: 1, duration: 0.55, ease: 'power3.out' })
+            if (sheen) {
+              gsap.fromTo(
+                sheen,
+                { xPercent: -140, opacity: 1 },
+                { xPercent: 180, opacity: 0, duration: 0.9, ease: 'power2.inOut' }
+              )
+            }
+          }
+
+          const onLeave = () => {
+            if (ink) gsap.to(ink, { scaleX: 0, duration: 0.4, ease: 'power2.inOut' })
+          }
+
+          panel.addEventListener('pointerenter', onEnter)
+          panel.addEventListener('pointerleave', onLeave)
+          cleanupFns.push(() => {
+            panel.removeEventListener('pointerenter', onEnter)
+            panel.removeEventListener('pointerleave', onLeave)
+          })
         })
       }
 
-      // Five commitments horizontal strip
+      // 3. Five Commitments horizontal shutter-curtain entrance
       const commitCards = el.querySelectorAll('.vm2-commit-card')
       if (commitCards.length) {
-        gsap.from(commitCards, {
-          y: 26,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.07,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: { trigger: '.vm2-commitments', start: 'top 88%', once: true },
-        })
+        gsap.fromTo(
+          commitCards,
+          { clipPath: 'inset(100% 0% 0% 0% round 18px)', opacity: 0.85 },
+          {
+            clipPath: 'inset(0% 0% 0% 0% round 18px)',
+            opacity: 1,
+            duration: 0.78,
+            stagger: 0.08,
+            ease: 'power3.out',
+            clearProps: 'clipPath,opacity',
+            scrollTrigger: { trigger: '.vm2-commitments', start: 'top 86%', once: true },
+          }
+        )
       }
     }, el)
 
-    return () => ctx.revert()
+    return () => {
+      cleanupFns.forEach((fn) => fn())
+      ctx.revert()
+    }
   }, [])
+
+  // Subtle hover feedback on the 5 Commitment cards (fixed equal width)
+  useLayoutEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) return
+
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray('.vm2-commit-card')
+      cards.forEach((card, idx) => {
+        const isActive = activeCommit === idx
+        const bar = card.querySelector('.vm2-commit-topbar')
+        const icon = card.querySelector('.vm2-commit-icon')
+
+        if (bar) {
+          gsap.to(bar, {
+            scaleX: isActive ? 1 : 0,
+            duration: isActive ? 0.42 : 0.25,
+            ease: 'power3.out',
+            overwrite: 'auto',
+          })
+        }
+
+        if (icon && isActive) {
+          gsap.fromTo(
+            icon,
+            { rotationY: 0 },
+            { rotationY: 360, duration: 0.65, ease: 'power2.out', overwrite: 'auto' }
+          )
+        }
+      })
+    }, el)
+
+    return () => ctx.revert()
+  }, [activeCommit])
 
   return (
     <section className="vm2-section container" ref={sectionRef} aria-labelledby="vm2-title">
@@ -160,6 +257,8 @@ export default function VisionMissionSection() {
       <div className="vm2-dual-grid">
         {/* Vision Panel */}
         <article className="vm2-panel vm2-panel--vision">
+          <div className="vm2-panel-ink" aria-hidden="true" />
+          <div className="vm2-panel-sheen" aria-hidden="true" />
           <span className="vm2-panel-num" aria-hidden="true">01</span>
 
           <div className="vm2-panel-top">
@@ -192,6 +291,8 @@ export default function VisionMissionSection() {
 
         {/* Mission Panel */}
         <article className="vm2-panel vm2-panel--mission">
+          <div className="vm2-panel-ink" aria-hidden="true" />
+          <div className="vm2-panel-sheen" aria-hidden="true" />
           <span className="vm2-panel-num" aria-hidden="true">02</span>
 
           <div className="vm2-panel-top">
@@ -218,15 +319,29 @@ export default function VisionMissionSection() {
         </article>
       </div>
 
-      {/* Row 2: Five Guiding Commitments */}
+      {/* Row 2: Five Guiding Commitments (Interactive Spotlight Fan) */}
       <div className="vm2-commitments">
         <div className="vm2-commitments-head">
           <span className="vm2-commitments-kicker">✦ Our Five Guiding Commitments ✦</span>
         </div>
 
-        <div className="vm2-commitments-grid">
-          {COMMITMENTS.map((item) => (
-            <div className="vm2-commit-card" key={item.num}>
+        <div
+          className="vm2-commitments-grid"
+          onPointerLeave={() => setActiveCommit(null)}
+        >
+          {COMMITMENTS.map((item, idx) => (
+            <div
+              className={`vm2-commit-card${activeCommit === idx ? ' is-active' : ''}`}
+              key={item.num}
+              tabIndex={0}
+              onPointerEnter={(e) => {
+                if (e.pointerType !== 'touch') setActiveCommit(idx)
+              }}
+              onFocus={() => setActiveCommit(idx)}
+              onBlur={() => setActiveCommit(null)}
+              onClick={() => setActiveCommit(activeCommit === idx ? null : idx)}
+            >
+              <div className="vm2-commit-topbar" aria-hidden="true" />
               <div className="vm2-commit-top">
                 <div className="vm2-commit-icon" aria-hidden="true">{item.icon}</div>
                 <span className="vm2-commit-num">{item.num}</span>
