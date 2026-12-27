@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion } from 'framer-motion'
 import { ease, reveal } from '../components/ease.js'
 import GsapSplitText from '../components/GsapSplitText.jsx'
+import StoryCtaBox from '../components/StoryCtaBox.jsx'
 import useGsapTextAnimations from '../hooks/useGsapTextAnimations.js'
 import {
   RetroCornerBracket,
@@ -370,22 +371,7 @@ export default function OurStoryPage({ onBackHome }) {
       </section> */}
 
       {/* ─── 7. Call To Action at Bottom of Page ─── */}
-      <section className="container">
-        <div className="story-cta-box" data-gsap-section>
-          <h2>
-            <GsapSplitText text="Ready to taste the legacy?" type="words" />
-          </h2>
-          <p data-gsap-fade>Order a Delmins pack on Blinkit or reach out for international export partnerships.</p>
-          <div className="story-cta-buttons" data-gsap-fade>
-            <a className="btn btn-saffron" href="https://blinkit.com/s/?q=delmins" target="_blank" rel="noreferrer">
-              Order on Blinkit <span className="arrow">→</span>
-            </a>
-            <button className="btn btn-dark" onClick={onBackHome}>
-              Back to Explore Home
-            </button>
-          </div>
-        </div>
-      </section>
+      <StoryCtaBox onBackHome={onBackHome} />
     </article>
   )
 }

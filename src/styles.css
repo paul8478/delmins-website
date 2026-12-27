@@ -5267,6 +5267,10 @@ section {
 }
 
 /* Call to Action Box */
+.story-cta-perspective {
+  perspective: 1100px;
+}
+
 .story-cta-box {
   margin: 40px 0 20px;
   text-align: center;
@@ -5274,6 +5278,80 @@ section {
   background: #fbf0d8;
   border: 2px dashed rgba(255, 179, 33, 0.6);
   border-radius: 28px;
+}
+
+.story-cta-interactive {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.story-cta-interactive:hover {
+  border-color: rgba(255, 179, 33, 0.95);
+  box-shadow: 0 24px 55px -20px rgba(123, 41, 21, 0.22);
+}
+
+.story-cta-spotlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 340px;
+  height: 340px;
+  margin: -170px 0 0 -170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 179, 33, 0.26) 0%, rgba(255, 179, 33, 0.08) 42%, transparent 72%);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+
+.story-cta-burst {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 90px;
+  height: 90px;
+  margin: -45px 0 0 -45px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 179, 33, 0.75);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+
+.story-cta-inner {
+  position: relative;
+  z-index: 1;
+  will-change: transform;
+}
+
+.story-cta-sparkle {
+  position: absolute;
+  z-index: 1;
+  color: rgba(217, 138, 12, 0.55);
+  font-size: 20px;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.story-cta-sparkle.is-tl { top: 26px; left: 32px; font-size: 22px; }
+.story-cta-sparkle.is-tr { top: 28px; right: 36px; font-size: 18px; }
+.story-cta-sparkle.is-bl { bottom: 26px; left: 42px; font-size: 16px; }
+.story-cta-sparkle.is-br { bottom: 24px; right: 34px; font-size: 24px; }
+
+.story-cta-mag-btn {
+  will-change: transform;
+}
+
+.story-cta-mag-btn .arrow {
+  display: inline-block;
+  will-change: transform;
 }
 
 .story-cta-box h2 {
