@@ -81,6 +81,29 @@ const COMMITMENTS = [
   },
 ]
 
+function CompassRose() {
+  return (
+    <svg className="vm2-compass" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <circle cx="60" cy="60" r="52" stroke="currentColor" strokeWidth="1" strokeDasharray="3 4" opacity="0.55" />
+      <circle cx="60" cy="60" r="40" stroke="currentColor" strokeWidth="0.9" opacity="0.45" />
+      <path d="M60 6 L68 52 L114 60 L68 68 L60 114 L52 68 L6 60 L52 52 Z" fill="currentColor" opacity="0.16" />
+      <path d="M60 10 L65 55 L60 60 Z M60 110 L55 65 L60 60 Z M110 60 L65 65 L60 60 Z M10 60 L55 55 L60 60 Z" fill="currentColor" opacity="0.4" />
+      <path d="M24 24 L56 56 M96 24 L64 56 M96 96 L64 64 M24 96 L56 64" stroke="currentColor" strokeWidth="0.9" opacity="0.4" />
+      <circle cx="60" cy="60" r="5" fill="currentColor" opacity="0.5" />
+    </svg>
+  )
+}
+
+function ScrollRoller({ position }) {
+  return (
+    <div className={`vm2-scroll-rod vm2-scroll-rod--${position}`} aria-hidden="true">
+      <span className="vm2-rod-cap vm2-rod-cap--left" />
+      <span className="vm2-rod-wood" />
+      <span className="vm2-rod-cap vm2-rod-cap--right" />
+    </div>
+  )
+}
+
 export default function VisionMissionSection() {
   const sectionRef = useRef(null)
   const [activeCommit, setActiveCommit] = useState(null)
@@ -90,8 +113,6 @@ export default function VisionMissionSection() {
     if (!el) return
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReducedMotion) return
-
-    const cleanupFns = []
 
     const ctx = gsap.context(() => {
       // 1. Header reveal
@@ -110,72 +131,69 @@ export default function VisionMissionSection() {
           .from(header.querySelector('.vm2-subtitle'), { y: 16, opacity: 0, duration: 0.6 }, '-=0.35')
       }
 
-      // 2. Archival Curtain Unmask (clip-path reveal) on Vision & Mission panels
-      const panels = el.querySelectorAll('.vm2-panel')
-      if (panels.length) {
-        gsap.fromTo(
-          panels,
-          { clipPath: 'inset(0% 0% 100% 0% round 24px)', opacity: 0.92 },
-          {
-            clipPath: 'inset(0% 0% 0% 0% round 24px)',
-            opacity: 1,
-            duration: 0.95,
-            stagger: 0.16,
-            ease: 'power4.inOut',
-            clearProps: 'clipPath,opacity',
-            scrollTrigger: { trigger: '.vm2-dual-grid', start: 'top 86%', once: true },
-          }
-        )
+      // 2. Pirate Scroll Unroll Animation
+      const scrolls = el.querySelectorAll('.vm2-scroll')
+      scrolls.forEach((scroll, i) => {
+        const sheet = scroll.querySelector('.vm2-scroll-sheet')
+        const bottomRod = scroll.querySelector('.vm2-scroll-rod--bottom')
+        const seal = scroll.querySelector('.vm2-wax-seal')
+        const compass = scroll.querySelector('.vm2-compass')
 
-        // Subtle counter-scroll scrub on oversized 01 / 02 watermark numerals
-        el.querySelectorAll('.vm2-panel-num').forEach((num, idx) => {
-          gsap.fromTo(
-            num,
-            { y: idx === 0 ? -18 : 18 },
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '.vm2-dual-grid',
+            start: 'top 82%',
+            once: true,
+          },
+          delay: i * 0.18,
+          defaults: { ease: 'power3.inOut' },
+        })
+
+        // Parchment unrolls downward from top rod
+        if (sheet) {
+          tl.fromTo(
+            sheet,
+            { clipPath: 'inset(0% 0% 100% 0%)' },
             {
-              y: idx === 0 ? 22 : -22,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: '.vm2-dual-grid',
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 1,
-              },
+              clipPath: 'inset(0% 0% 0% 0%)',
+              duration: 1.05,
+              clearProps: 'clipPath',
             }
           )
-        })
+        }
 
-        // Diagonal sheen sweep + top gold ink-line on hover
-        panels.forEach((panel) => {
-          const sheen = panel.querySelector('.vm2-panel-sheen')
-          const ink = panel.querySelector('.vm2-panel-ink')
+        // Bottom wooden rod rolls down in sync with the unrolling sheet
+        if (bottomRod && sheet) {
+          tl.fromTo(
+            bottomRod,
+            { y: () => -sheet.offsetHeight + 4 },
+            { y: 0, duration: 1.05, clearProps: 'transform' },
+            0
+          )
+        }
 
-          const onEnter = (e) => {
-            if (e.pointerType === 'touch') return
-            if (ink) gsap.to(ink, { scaleX: 1, duration: 0.55, ease: 'power3.out' })
-            if (sheen) {
-              gsap.fromTo(
-                sheen,
-                { xPercent: -140, opacity: 1 },
-                { xPercent: 180, opacity: 0, duration: 0.9, ease: 'power2.inOut' }
-              )
-            }
-          }
+        // Wax seal stamps down at the end
+        if (seal) {
+          tl.fromTo(
+            seal,
+            { scale: 1.9, opacity: 0, rotation: -35 },
+            { scale: 1, opacity: 1, rotation: -12, duration: 0.45, ease: 'back.out(2)' },
+            '-=0.18'
+          )
+        }
 
-          const onLeave = () => {
-            if (ink) gsap.to(ink, { scaleX: 0, duration: 0.4, ease: 'power2.inOut' })
-          }
-
-          panel.addEventListener('pointerenter', onEnter)
-          panel.addEventListener('pointerleave', onLeave)
-          cleanupFns.push(() => {
-            panel.removeEventListener('pointerenter', onEnter)
-            panel.removeEventListener('pointerleave', onLeave)
+        // Subtle continuous drift on compass rose
+        if (compass) {
+          gsap.to(compass, {
+            rotation: i === 0 ? 360 : -360,
+            duration: 110,
+            repeat: -1,
+            ease: 'none',
           })
-        })
-      }
+        }
+      })
 
-      // 3. Five Commitments horizontal shutter-curtain entrance
+      // 3. Five Commitments shutter-curtain entrance
       const commitCards = el.querySelectorAll('.vm2-commit-card')
       if (commitCards.length) {
         gsap.fromTo(
@@ -194,10 +212,7 @@ export default function VisionMissionSection() {
       }
     }, el)
 
-    return () => {
-      cleanupFns.forEach((fn) => fn())
-      ctx.revert()
-    }
+    return () => ctx.revert()
   }, [])
 
   // Subtle hover feedback on the 5 Commitment cards (fixed equal width)
@@ -253,73 +268,91 @@ export default function VisionMissionSection() {
         </p>
       </header>
 
-      {/* Row 1: Balanced Equal-Height Editorial Panels */}
+      {/* Row 1: Pirate Parchment Scroll Cards */}
       <div className="vm2-dual-grid">
-        {/* Vision Panel */}
-        <article className="vm2-panel vm2-panel--vision">
-          <div className="vm2-panel-ink" aria-hidden="true" />
-          <div className="vm2-panel-sheen" aria-hidden="true" />
-          <span className="vm2-panel-num" aria-hidden="true">01</span>
+        {/* Scroll 1: Our Vision */}
+        <article className="vm2-scroll vm2-scroll--vision">
+          <ScrollRoller position="top" />
 
-          <div className="vm2-panel-top">
-            <span className="vm2-panel-kicker">The Guiding North Star</span>
-            <h3 className="vm2-panel-title">Our Vision</h3>
-          </div>
+          <div className="vm2-scroll-sheet">
+            <div className="vm2-scroll-map-border" aria-hidden="true" />
+            <CompassRose />
 
-          <div className="vm2-panel-rule" aria-hidden="true" />
+            <div className="vm2-panel-top">
+              <span className="vm2-panel-kicker">✦ The Guiding North Star</span>
+              <h3 className="vm2-panel-title">Our Vision</h3>
+            </div>
 
-          <blockquote className="vm2-panel-quote">
-            “To build Delmins into a trusted and respected name in Indian households, known for quality, natural ingredients, and thoughtful food innovation.”
-          </blockquote>
+            <div className="vm2-panel-rule" aria-hidden="true" />
 
-          <p className="vm2-panel-body">
-            We aspire to create a lasting food business that brings together the richness of Indian food traditions and the needs of modern consumers, growing across products and markets while remaining true to our founding values.
-          </p>
+            <blockquote className="vm2-panel-quote">
+              “To build Delmins into a trusted and respected name in Indian households, known for quality, natural ingredients, and thoughtful food innovation.”
+            </blockquote>
 
-          <div className="vm2-pillars">
-            {VISION_PILLARS.map((pillar) => (
-              <div className="vm2-pillar" key={pillar.title}>
-                <span className="vm2-pillar-dot" aria-hidden="true" />
-                <div>
-                  <strong className="vm2-pillar-title">{pillar.title}</strong>
-                  <p className="vm2-pillar-desc">{pillar.desc}</p>
+            <p className="vm2-panel-body">
+              We aspire to create a lasting food business that brings together the richness of Indian food traditions and the needs of modern consumers, growing across products and markets while remaining true to our founding values.
+            </p>
+
+            <div className="vm2-pillars">
+              {VISION_PILLARS.map((pillar) => (
+                <div className="vm2-pillar" key={pillar.title}>
+                  <span className="vm2-pillar-dot" aria-hidden="true" />
+                  <div>
+                    <strong className="vm2-pillar-title">{pillar.title}</strong>
+                    <p className="vm2-pillar-desc">{pillar.desc}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+
+            <div className="vm2-wax-seal" aria-hidden="true">
+              <span>V</span>
+            </div>
           </div>
+
+          <ScrollRoller position="bottom" />
         </article>
 
-        {/* Mission Panel */}
-        <article className="vm2-panel vm2-panel--mission">
-          <div className="vm2-panel-ink" aria-hidden="true" />
-          <div className="vm2-panel-sheen" aria-hidden="true" />
-          <span className="vm2-panel-num" aria-hidden="true">02</span>
+        {/* Scroll 2: Our Mission */}
+        <article className="vm2-scroll vm2-scroll--mission">
+          <ScrollRoller position="top" />
 
-          <div className="vm2-panel-top">
-            <span className="vm2-panel-kicker">Our Sacred Pledge</span>
-            <h3 className="vm2-panel-title">Our Mission</h3>
-          </div>
+          <div className="vm2-scroll-sheet">
+            <div className="vm2-scroll-map-border" aria-hidden="true" />
+            <CompassRose />
 
-          <div className="vm2-panel-rule" aria-hidden="true" />
+            <div className="vm2-panel-top">
+              <span className="vm2-panel-kicker">✦ Our Sacred Pledge</span>
+              <h3 className="vm2-panel-title">Our Mission</h3>
+            </div>
 
-          <blockquote className="vm2-panel-quote">
-            “To make everyday food experiences more enjoyable and convenient through thoughtfully developed products and an unwavering commitment to quality.”
-          </blockquote>
+            <div className="vm2-panel-rule" aria-hidden="true" />
 
-          <p className="vm2-panel-body">
-            Every decision we make—from sourcing whole ingredients to moisture-sealed packing—serves a single promise: honest Indian food that families can trust without reading past the first line of the label.
-          </p>
+            <blockquote className="vm2-panel-quote">
+              “To make everyday food experiences more enjoyable and convenient through thoughtfully developed products and an unwavering commitment to quality.”
+            </blockquote>
 
-          <div className="vm2-pledge-note">
-            <span className="vm2-pledge-label">Our Promise</span>
-            <p className="vm2-pledge-text">
-              “We believe a trusted food company is built not only on what it promises, but on how consistently it delivers.”
+            <p className="vm2-panel-body">
+              Every decision we make—from sourcing whole ingredients to moisture-sealed packing—serves a single promise: honest Indian food that families can trust without reading past the first line of the label.
             </p>
+
+            <div className="vm2-pledge-note">
+              <span className="vm2-pledge-label">Our Promise</span>
+              <p className="vm2-pledge-text">
+                “We believe a trusted food company is built not only on what it promises, but on how consistently it delivers.”
+              </p>
+            </div>
+
+            <div className="vm2-wax-seal" aria-hidden="true">
+              <span>M</span>
+            </div>
           </div>
+
+          <ScrollRoller position="bottom" />
         </article>
       </div>
 
-      {/* Row 2: Five Guiding Commitments (Interactive Spotlight Fan) */}
+      {/* Row 2: Five Guiding Commitments */}
       <div className="vm2-commitments">
         <div className="vm2-commitments-head">
           <span className="vm2-commitments-kicker">✦ Our Five Guiding Commitments ✦</span>
