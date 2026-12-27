@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { reveal } from '../components/ease.js'
 import HandCheers from '../components/HandCheers.jsx'
 import KanpurRoots from '../components/KanpurRoots.jsx'
+import GsapSplitText from '../components/GsapSplitText.jsx'
+import useGsapTextAnimations from '../hooks/useGsapTextAnimations.js'
 
 export const ARTICLES = [
   {
@@ -226,6 +228,17 @@ export default function BlogPage() {
     () => window.location.hash === `#blog/${craftStoryId}`,
   )
 
+  const blogRef = useRef(null)
+  const showingArticle =
+    showWhitePeasArticle ||
+    showCleanLabelArticle ||
+    showBuyingGuideArticle ||
+    showMakeAtHomeArticle ||
+    showPrepGuideArticle ||
+    showHomeVsStreetArticle ||
+    showCraftStoryArticle
+  useGsapTextAnimations(blogRef, [showingArticle])
+
   useEffect(() => {
     const syncArticle = () => {
       setShowWhitePeasArticle(window.location.hash === `#blog/${whitePeasId}`)
@@ -287,12 +300,12 @@ export default function BlogPage() {
   }
 
   return (
-    <article className="blog-page">
+    <article className="blog-page" ref={blogRef}>
       <section className="blog-hero container">
-        <div className="blog-hero-header">
-          <motion.h1 className="blog-title" {...reveal}>
-            The Delmins Chronicles
-          </motion.h1>
+        <div className="blog-hero-header" data-gsap-hero>
+          <h1 className="blog-title">
+            <GsapSplitText text="The Delmins Chronicles" type="words" />
+          </h1>
         </div>
       </section>
       <section className="blog-two-grid-section" aria-label="Latest stories">

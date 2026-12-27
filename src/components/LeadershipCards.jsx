@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { reveal } from './ease.js'
+import GsapSplitText from './GsapSplitText.jsx'
 
 export const leaders = [
   {
@@ -38,14 +39,16 @@ export default function LeadershipCards() {
   return (
     <section className="retro-leadership-section container">
       {/* Header with Vintage Hindi & English flourishes */}
-      <div className="retro-leadership-header">
-        <div className="retro-ornament">
+      <div className="retro-leadership-header" data-gsap-hero>
+        <div className="retro-ornament" data-gsap-hero-eyebrow>
           <span></span>
           <span className="retro-tag">GUIDANCE &amp; LEADERSHIP</span>
           <span></span>
         </div>
-        <h2 className="retro-leadership-title">The Custodians of Tradition</h2>
-        <p className="retro-leadership-subtitle">
+        <h2 className="retro-leadership-title">
+          <GsapSplitText text="The Custodians of Tradition" type="words" />
+        </h2>
+        <p className="retro-leadership-subtitle" data-gsap-hero-fade>
           Meet the visionary minds and culinary custodians who brought India’s beloved street ritual from local thelas to dining tables across the globe.
         </p>
       </div>

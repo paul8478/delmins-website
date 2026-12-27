@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import useGsapTextAnimations from '../hooks/useGsapTextAnimations.js'
 import Hero2 from '../components/Hero2.jsx'
 import Marquee from '../components/Marquee.jsx'
 import { CraftTrain } from '../components/Craft.jsx'
@@ -15,8 +17,11 @@ import ReoShowcase from '../components/ReoShowcase.jsx'
 import ClientEcosystem from '../components/ClientEcosystem.jsx'
 
 export default function HomePage({ onOpenStory }) {
+  const homeRef = useRef(null)
+  useGsapTextAnimations(homeRef)
+
   return (
-    <>
+    <div ref={homeRef}>
       <Hero2 />
       <Marquee />
       <HeritageStory onOpenStory={onOpenStory} />
@@ -33,7 +38,7 @@ export default function HomePage({ onOpenStory }) {
       {/* <ReviewsCarousel /> */}
       {/* <Faq /> */}
       <OneMorePlate />
-    </>
+    </div>
   )
 }
 

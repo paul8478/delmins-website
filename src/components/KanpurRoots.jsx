@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
-import { ease, reveal } from './ease.js'
+import { ease } from './ease.js'
+import GsapSplitText from './GsapSplitText.jsx'
 import './KanpurRoots.css'
 
 // TODO: confirm the story copy and stats with the client before going live.
@@ -39,66 +40,44 @@ export default function KanpurRoots() {
         </motion.div>
 
         {/* Story */}
-        <div className="kanpur-content">
-          <motion.span className="kanpur-eyebrow" {...reveal}>
+        <div className="kanpur-content" data-gsap-section>
+          <span className="kanpur-eyebrow" data-gsap-eyebrow>
             ✦ ROOTED IN KANPUR ✦
-          </motion.span>
+          </span>
 
-          <motion.h2
-            id="kanpur-title"
-            className="kanpur-title"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease, delay: 0.08 }}
-          >
-            From the Lanes of Kanpur to Plates Across India
-          </motion.h2>
+          <h2 id="kanpur-title" className="kanpur-title">
+            <GsapSplitText
+              text="From the Lanes of Kanpur to Plates Across India"
+              type="words"
+            />
+          </h2>
 
-          <div className="kanpur-divider" aria-hidden="true">
+          <div className="kanpur-divider" aria-hidden="true" data-gsap-line>
             <span className="kanpur-line" />
             <span className="kanpur-sparkle">✦</span>
             <span className="kanpur-line" />
           </div>
 
-          <motion.p
-            className="kanpur-text"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease, delay: 0.15 }}
-          >
+          <p className="kanpur-text" data-gsap-fade>
             Delmins was born in Kanpur — a city on the banks of the Ganga where evenings
             are measured in street-side plates and the call of the golgappa wala. That
             spirit of crowded lanes, generous hands and fearless flavour is what we carry
             into every pack we make.
-          </motion.p>
+          </p>
 
-          <motion.p
-            className="kanpur-text"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease, delay: 0.2 }}
-          >
+          <p className="kanpur-text" data-gsap-fade>
             Kanpur gave us our first taste testers, our toughest critics and our home.
             Wherever Delmins travels next, it will always taste a little like home.
-          </motion.p>
+          </p>
 
-          <motion.div
-            className="kanpur-stats"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease, delay: 0.26 }}
-          >
+          <div className="kanpur-stats" data-gsap-fade>
             {STATS.map(({ val, lbl }) => (
               <div className="kanpur-stat-box" key={lbl}>
                 <span className="kanpur-stat-val">{val}</span>
                 <span className="kanpur-stat-lbl">{lbl}</span>
               </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

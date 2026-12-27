@@ -8827,3 +8827,39 @@ body .blog-clean-desc {
     width: calc(100% - 36px);
   }
 }
+
+/* GSAP Text Animation Masks */
+.gsap-split-root {
+  display: inline;
+}
+
+.gsap-split-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.gsap-split-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+  padding-inline: 0.04em;
+  margin-inline: -0.04em;
+}
+
+.gsap-split-word-mask {
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+}
+
+.gsap-split-char,
+.gsap-split-word-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+[data-gsap-fade],
+[data-gsap-line] {
+  will-change: transform, opacity;
+}

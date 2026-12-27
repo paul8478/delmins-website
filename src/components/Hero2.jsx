@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
-import { ease, reveal } from './ease.js'
+import { ease } from './ease.js'
+import GsapSplitText from './GsapSplitText.jsx'
 
 export default function Hero2() {
   const scrollToCraft = () => {
@@ -19,58 +20,38 @@ export default function Hero2() {
         {/* Left Content Column */}
         <div className="hero2-content">
           {/* Eyebrow */}
-          <motion.div className="hero2-eyebrow" {...reveal}>
+          <div className="hero2-eyebrow" data-gsap-hero-eyebrow>
             <span>INDIA&apos;S BELOVED STREET SNACK</span>
-          </motion.div>
+          </div>
 
           {/* Heading Line 1 */}
-          <motion.h2
-            className="hero2-title-hi"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease }}
-          >
-            DELMINS
-          </motion.h2>
+          <h2 className="hero2-title-hi">
+            <GsapSplitText text="DELMINS" type="chars" itemClassName="gsap-hero-char" />
+          </h2>
 
           {/* Heading Line 2: 'PANI' (solid) + 'PURI' (outlined) */}
-          <motion.div
-            className="hero2-title-en"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease, delay: 0.08 }}
-          >
-            <span className="hero2-title-solid">PANI</span>
-            <span className="hero2-title-outline">PURI</span>
-          </motion.div>
+          <div className="hero2-title-en">
+            <span className="hero2-title-solid">
+              <GsapSplitText text="PANI" type="chars" itemClassName="gsap-hero-char-sub" />
+            </span>
+            <span className="hero2-title-outline">
+              <GsapSplitText text="PURI" type="chars" itemClassName="gsap-hero-char-sub" />
+            </span>
+          </div>
 
-          <div className="hero2-divider" aria-hidden="true">
+          <div className="hero2-divider" aria-hidden="true" data-gsap-hero-divider>
             <span />
             <b>✦</b>
             <span />
           </div>
 
           {/* Story Narrative */}
-          <motion.p
-            className="hero2-desc"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease, delay: 0.15 }}
-          >
+          <p className="hero2-desc" data-gsap-hero-fade>
             One hollow sphere of joy. A dozen names across the land — Puchka in Bengal, Golgappa in the North, Pani Puri in the West, and countless beloved names in between. A delicate crack, a splash of tangy green fire, a burst of spiced fillings, and a mouth too full to speak. From bustling street corners to cherished family gatherings, every bite carries a story of tradition, nostalgia, and togetherness. Different names, different flavours, yet one irresistible love. It&apos;s more than just a snack; it&apos;s a little piece of India&apos;s soul — the crunch that unites a nation.
-          </motion.p>
+          </p>
 
           {/* Action Buttons */}
-          <motion.div
-            className="hero2-actions"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease, delay: 0.22 }}
-          >
+          <div className="hero2-actions" data-gsap-hero-fade>
             <button onClick={scrollToStory} className="hero2-btn-primary">
               <span>Hear the Legend</span>
               <span className="hero2-btn-arrow" aria-hidden="true">→</span>
@@ -79,7 +60,7 @@ export default function Hero2() {
               <span>The Craft</span>
               <span className="hero2-btn-arrow" aria-hidden="true">→</span>
             </button>
-          </motion.div>
+          </div>
         </div>
 
         {/* Right Food Showcase Column */}

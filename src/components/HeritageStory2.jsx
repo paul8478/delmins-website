@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ease, reveal } from './ease.js'
+import { ease } from './ease.js'
+import GsapSplitText from './GsapSplitText.jsx'
 
 const productImages = [
   { src: '/product5.png', alt: 'Delmins Pani Puri kit' },
@@ -27,21 +28,15 @@ export default function HeritageStory({ onOpenStory }) {
 
 
           {/* Right Content */}
-          <motion.div
-            className="heritage-content"
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.9, ease, delay: 0.1 }}
-          >
-            <span className="heritage-eyebrow">OUR Products</span>
+          <div className="heritage-content" data-gsap-section>
+            <span className="heritage-eyebrow" data-gsap-eyebrow>OUR Products</span>
 
             <h2 className="heritage-title">
-              Good Food. Thoughtfully Made
+              <GsapSplitText text="Good Food. Thoughtfully Made" type="words" />
             </h2>
 
             {/* Vintage Sparkle Divider */}
-            <div className="heritage-divider" aria-hidden="true">
+            <div className="heritage-divider" aria-hidden="true" data-gsap-line>
               <span className="heritage-line" />
               <svg className="heritage-sparkle" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
@@ -49,23 +44,23 @@ export default function HeritageStory({ onOpenStory }) {
               <span className="heritage-line" />
             </div>
 
-            <p className="heritage-text">
+            <p className="heritage-text" data-gsap-fade>
               We believe food should be enjoyable, convenient, and made with care. What goes into our food matters just as much as the experience of enjoying it.
 
               Our commitment is to make products using 100% natural ingredients, without preservatives or added chemicals. This commitment guides our approach to ingredient selection, product development, and manufacturing.
             </p>
 
-            <p className="heritage-text">
+            <p className="heritage-text" data-gsap-fade>
               From familiar Indian favourites to new food experiences, we aim to make the foods people love easier to enjoy in their everyday lives.
 
               Our pani puri kit, for example, brings the familiar taste of UP-style golgappa into the home, making it easier to enjoy a much-loved street-food favourite whenever the craving strikes.
             </p>
 
             {/* Quote Callout Box */}
-            <blockquote className="heritage-quote-box">
+            <blockquote className="heritage-quote-box" data-gsap-fade>
               “Food is more than taste — it is culture, heritage and a connection to timeless traditions.”
             </blockquote>
-          </motion.div>
+          </div>
 
 
 

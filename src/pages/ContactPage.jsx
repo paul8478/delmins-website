@@ -1,9 +1,13 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { ease, reveal } from '../components/ease.js'
+import { ease } from '../components/ease.js'
 import Faq from '../components/Faq.jsx'
 import LeadershipCards from '../components/LeadershipCards.jsx'
+import GsapSplitText from '../components/GsapSplitText.jsx'
+import useGsapTextAnimations from '../hooks/useGsapTextAnimations.js'
 export default function ContactPage({ onBackHome }) {
+  const contactRef = useRef(null)
+  useGsapTextAnimations(contactRef)
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -21,7 +25,7 @@ export default function ContactPage({ onBackHome }) {
   }
 
   return (
-    <article className="contact-page">
+    <article className="contact-page" ref={contactRef}>
       {/* The Custodians of Tradition */}
       <LeadershipCards />
 
@@ -29,26 +33,26 @@ export default function ContactPage({ onBackHome }) {
 
       {/* Trade Desk & Headquarters */}
       <section className="contact-hero container">
-        <div className="contact-hero-header">
-          <motion.div className="contact-ornament" {...reveal}>
+        <div className="contact-hero-header" data-gsap-section>
+          <div className="contact-ornament" data-gsap-eyebrow>
             {/* <span className="contact-ornament-line" /> */}
             {/* <span className="contact-hindi-tag">About Us</span> */}
             {/* <span className="contact-ornament-line" /> */}
-          </motion.div>
-          <motion.h1 className="contact-title" {...reveal}>
-            Let's Talk Export &amp; Partnerships
-          </motion.h1>
-          <motion.div className="contact-divider" aria-hidden="true" {...reveal}>
+          </div>
+          <h1 className="contact-title">
+            <GsapSplitText text="Let's Talk Export & Partnerships" type="words" />
+          </h1>
+          <div className="contact-divider" aria-hidden="true" data-gsap-line>
             <span className="contact-divider-line" />
             <svg className="contact-divider-star" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
             </svg>
             <span className="contact-divider-line" />
-          </motion.div>
-          <motion.p className="contact-subtitle" {...reveal}>
+          </div>
+          <p className="contact-subtitle" data-gsap-fade>
             Whether you want to stock Delmins in your city, discuss international container consignments,
             or enquire about our hygienic manufacturing — our trade desk is at your service.
-          </motion.p>
+          </p>
         </div>
 
         {/* Single Combined Card: Trade Desk + Headquarters */}

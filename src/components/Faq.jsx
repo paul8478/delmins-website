@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ease, reveal } from './ease.js'
+import GsapSplitText from './GsapSplitText.jsx'
 
 export const FAQS = [
   {
@@ -56,22 +57,25 @@ export default function Faq() {
         <div className="faq-grid">
           {/* Left Column: Retro Editorial Header & Concierge Card */}
           <div className="faq-left-col">
-            <div className="faq-sticky-header">
-              <motion.h2 className="faq-title" {...reveal}>
-                Frequently Asked <span className="faq-title-accent">Questions</span>
-              </motion.h2>
+            <div className="faq-sticky-header" data-gsap-section>
+              <h2 className="faq-title">
+                <GsapSplitText text="Frequently Asked" type="words" />{' '}
+                <span className="faq-title-accent">
+                  <GsapSplitText text="Questions" type="words" />
+                </span>
+              </h2>
 
-              <motion.div className="faq-divider" aria-hidden="true" {...reveal}>
+              <div className="faq-divider" aria-hidden="true" data-gsap-line>
                 <span className="faq-divider-line" />
                 <svg className="faq-divider-star" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
                 </svg>
                 <span className="faq-divider-line" />
-              </motion.div>
+              </div>
 
-              <motion.p className="faq-subtitle" {...reveal}>
+              <p className="faq-subtitle" data-gsap-fade>
                 From our zero-preservative promise to export-grade airtight packing, here is everything you need to know about our street-to-table ritual.
-              </motion.p>
+              </p>
 
               {/* Retro Concierge / Trade Box */}
               <motion.div className="faq-concierge-card" {...reveal} transition={{ ...reveal.transition, delay: 0.15 }}>

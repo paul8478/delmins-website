@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
-import { reveal, ease } from './ease.js'
+import { ease } from './ease.js'
+import GsapSplitText from './GsapSplitText.jsx'
 import './HandCheers.css'
 
 export default function HandCheers() {
@@ -11,35 +12,23 @@ export default function HandCheers() {
 
       {/* Top Header inside container */}
       <div className="container hand-cheers-container">
-        <div className="hand-cheers-header">
-          <motion.div className="hand-cheers-badge-wrap" {...reveal}>
+        <div className="hand-cheers-header" data-gsap-section>
+          <div className="hand-cheers-badge-wrap" data-gsap-eyebrow>
             <div className="hand-cheers-ornament">
               <span></span>
               <span className="hand-cheers-tag">✦ THE ICONIC CHEERS ✦</span>
               <span></span>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.h2
-            className="hand-cheers-title"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.85, ease }}
-          >
-            The Crunch That Connects Us
-          </motion.h2>
+          <h2 className="hand-cheers-title">
+            <GsapSplitText text="The Crunch That Connects Us" type="words" />
+          </h2>
 
-          <motion.p
-            className="hand-cheers-subtitle"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.85, ease, delay: 0.1 }}
-          >
+          <p className="hand-cheers-subtitle" data-gsap-fade>
             Two hands, two golden spheres, one unforgettable burst of tangy, minty joy.
             From bustling street thelas to the comfort of your dining table — cheers to pure Indian tradition.
-          </motion.p>
+          </p>
         </div>
       </div>
 

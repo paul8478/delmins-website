@@ -1,5 +1,8 @@
+import { useRef } from 'react'
 import { motion } from 'framer-motion'
 import { ease, reveal } from '../components/ease.js'
+import GsapSplitText from '../components/GsapSplitText.jsx'
+import useGsapTextAnimations from '../hooks/useGsapTextAnimations.js'
 import {
   RetroCornerBracket,
   VisionStampSvg,
@@ -12,16 +15,23 @@ import {
 } from '../components/RetroEmblems.jsx'
 
 export default function OurStoryPage({ onBackHome }) {
+  const storyRef = useRef(null)
+  useGsapTextAnimations(storyRef)
+
   return (
-    <article className="our-story-page">
+    <article className="our-story-page" ref={storyRef}>
       {/* ─── 1. The Genesis: It Started with a Thought ─── */}
       <section className="bazaar-heritage-section container">
         {/* Top Ornament / Subheading */}
-        <div className="bazaar-heritage-header">
+        <div className="bazaar-heritage-header" data-gsap-hero>
 
           {/* <p className="bazaar-hindi-tag">OUR HERITAGE · OUR STORY</p> */}
-          <h1 className="bazaar-title">It Started with a Thought.<br />To Build Something Pure. Something Real.</h1>
-          <p className="bazaar-subtitle">
+          <h1 className="bazaar-title">
+            <GsapSplitText text="It Started with a Thought." type="words" />
+            <br />
+            <GsapSplitText text="To Build Something Pure. Something Real." type="words" />
+          </h1>
+          <p className="bazaar-subtitle" data-gsap-hero-fade>
             Every meaningful journey begins with a belief. At Delmins, ours began with a simple thought: food should be made with care, and people should feel confident about what they bring into their homes.
           </p>
         </div>
@@ -36,17 +46,19 @@ export default function OurStoryPage({ onBackHome }) {
             />
           </div>
 
-          <div className="bazaar-content">
-            <span className="bazaar-meta-tag">THE FOUNDING VISION</span>
-            <h3 className="bazaar-content-title text-[53.824px]">Inspired by Nature, Guided by Honesty</h3>
-            <p className="bazaar-content-p">
+          <div className="bazaar-content" data-gsap-section>
+            <span className="bazaar-meta-tag" data-gsap-eyebrow>THE FOUNDING VISION</span>
+            <h3 className="bazaar-content-title text-[53.824px]">
+              <GsapSplitText text="Inspired by Nature, Guided by Honesty" type="words" />
+            </h3>
+            <p className="bazaar-content-p" data-gsap-fade>
               Inspired by her childhood memories of farms and gardens, Sangita Seth developed a deep appreciation for nature and the food it provides. As concerns about food adulteration and unnecessary additives grew, so did her desire to build something different — a food business guided by honesty, quality, and respect for what we eat.
             </p>
-            <p className="bazaar-content-p">
+            <p className="bazaar-content-p" data-gsap-fade>
               Together with Atul Seth and Akshat Seth, she turned that thought into Delmins — combining over 45 years of industrial and operational discipline with an unwavering commitment to 100% natural, preservative-free Indian foods.
             </p>
 
-            <div className="bazaar-quote-box">
+            <div className="bazaar-quote-box" data-gsap-fade>
               <p>
                 “Food should be made with care, and people should feel confident about what they bring into their homes.”
               </p>
@@ -60,13 +72,15 @@ export default function OurStoryPage({ onBackHome }) {
 
       {/* ─── 3. Directors Message Section: Built on Experience. Guided by Purpose. ─── */}
       <section className="directors-message-section container">
-        <div className="directors-message-header">
-          <div className="dm-ornament">
+        <div className="directors-message-header" data-gsap-section>
+          <div className="dm-ornament" data-gsap-eyebrow>
             <span className="dm-line"></span>
             <span className="dm-tag">A MESSAGE FROM THE DIRECTORS</span>
             <span className="dm-line"></span>
           </div>
-          <h2 className="dm-title">Built on Experience. Guided by Purpose.</h2>
+          <h2 className="dm-title">
+            <GsapSplitText text="Built on Experience. Guided by Purpose." type="words" />
+          </h2>
         </div>
 
         <div className="directors-card">
@@ -127,14 +141,16 @@ export default function OurStoryPage({ onBackHome }) {
 
       {/* ─── 5. What Drives Us: Vision & Mission Section ─── */}
       <section className="vision-mission-section container">
-        <div className="vision-mission-header">
-          <div className="vm-ornament">
+        <div className="vision-mission-header" data-gsap-section>
+          <div className="vm-ornament" data-gsap-eyebrow>
             <span></span>
             <span className="vm-tag">✦ WHAT DRIVES US ✦</span>
             <span></span>
           </div>
-          <h2 className="vm-main-title">Our Vision &amp; Mission</h2>
-          <p className="vm-main-subtitle">
+          <h2 className="vm-main-title">
+            <GsapSplitText text="Our Vision & Mission" type="words" />
+          </h2>
+          <p className="vm-main-subtitle" data-gsap-fade>
             The enduring principles and sacred commitments that guide every recipe, batch, and promise we craft.
           </p>
         </div>
@@ -355,10 +371,12 @@ export default function OurStoryPage({ onBackHome }) {
 
       {/* ─── 7. Call To Action at Bottom of Page ─── */}
       <section className="container">
-        <div className="story-cta-box">
-          <h2>Ready to taste the legacy?</h2>
-          <p>Order a Delmins pack on Blinkit or reach out for international export partnerships.</p>
-          <div className="story-cta-buttons">
+        <div className="story-cta-box" data-gsap-section>
+          <h2>
+            <GsapSplitText text="Ready to taste the legacy?" type="words" />
+          </h2>
+          <p data-gsap-fade>Order a Delmins pack on Blinkit or reach out for international export partnerships.</p>
+          <div className="story-cta-buttons" data-gsap-fade>
             <a className="btn btn-saffron" href="https://blinkit.com/s/?q=delmins" target="_blank" rel="noreferrer">
               Order on Blinkit <span className="arrow">→</span>
             </a>

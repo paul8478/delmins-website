@@ -1,4 +1,5 @@
 import './ClientEcosystem.css'
+import GsapSplitText from './GsapSplitText.jsx'
 
 const accreditations = [
   { name: 'FSSAI Central', src: '/fssai-logo.png' },
@@ -12,9 +13,11 @@ const accreditations = [
 export default function ClientEcosystem() {
   return (
     <section className="client-ecosystem" aria-labelledby="client-ecosystem-title">
-      <header className="client-ecosystem-header">
-        <p className="cert-eyebrow">ACCREDITATIONS &amp; ASSURANCE</p>
-        <h2 className="cert-title" id="client-ecosystem-title">Our Certificates &amp; Standards</h2>
+      <header className="client-ecosystem-header" data-gsap-section>
+        <p className="cert-eyebrow" data-gsap-eyebrow>ACCREDITATIONS &amp; ASSURANCE</p>
+        <h2 className="cert-title" id="client-ecosystem-title">
+          <GsapSplitText text="Our Certificates & Standards" type="words" />
+        </h2>
       </header>
       <div className="client-ecosystem-grid">
         <div className="client-accreditation-grid" aria-label="Accreditations and institutional programs">
